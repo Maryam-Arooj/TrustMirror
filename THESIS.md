@@ -96,7 +96,8 @@ TrustMirror is a multi-agent system. An orchestrator receives either a buyer's l
 **[Figure 3.1: Architecture diagram]** **[Figure 3.2: Use-case diagram]** **[Figure 3.3: Data-flow diagram]**
 
 ### 3.2 Brand registry
-For each of the 10 brands: official domain(s), official social media links, keyword, and a reference price. A site on an official domain is labelled "Official". **[TO FILL – Week 1: verification date and table]**
+For each of the 10 brands: official domain(s), official social media links, keyword, and a reference price. A site on an official domain is labelled "Official". Ten Pakistani clothing brands (D-28); official domains verified online on 3 Dec 2026, stored with sources in `data/brands.csv` (D-29):
+Khaadi (khaadi.com), Sapphire (sapphireonline.pk), Gul Ahmed (gulahmedshop.com, ideas.com.pk), J. Junaid Jamshed (junaidjamshed.com), Alkaram Studio (alkaramstudio.com), Limelight (limelight.pk), Maria B (mariab.pk, mariab.ae), Bonanza Satrangi (bonanzasatrangi.com), Nishat Linen (nishatlinen.com, nishatlinenuk.com), Sana Safinaz (sanasafinaz.com). Subdomains of an official domain count as official. One category keeps keywords, prices and discovery results comparable. Full table and reasons: master THESIS (Claude project) §3.2. **[TO FILL – P02: reference prices]**
 
 ### 3.3 Discovery Agent
 Four sources:
