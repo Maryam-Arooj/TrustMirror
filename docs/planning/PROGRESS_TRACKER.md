@@ -6,7 +6,7 @@ Status values: NOT STARTED · IN PROGRESS · BLOCKED · COMPLETE · SKIPPED (opt
 | Phase | Name | Planned (v3) | Status | Validation passed | Notes |
 | --- | --- | --- | --- | --- | --- |
 | Planning | Specs, architecture, readiness audit | 24 Nov – 3 Dec | **COMPLETE** | Supervisor approved 3 Dec | D-17 to D-27 |
-| P01 | Setup + full skeleton (no API) | 3–31 Dec | **IN PROGRESS** | 6 / 7 | Only seed_links >= 30 left (7 now). Commit a249e6d pushed to GitHub (private). Clone test passed 3 Dec |
+| P01 | Setup + full skeleton (no API) | 3–31 Dec | **COMPLETE** (3 Dec) | 7 / 7 | GitHub private repo; clone test passed; 31 seed links. Keep adding links until P05 (D-04) |
 | P02 | Brand registry, DB, Gemini, capture | 1–7 Jan | NOT STARTED | — | Make Neon, Google AI Studio, Render accounts before 1 Jan |
 | P03 | Discovery Agent | 8–17 Jan | NOT STARTED | — | |
 | P04 | Domain + Content Agents | 18–31 Jan | NOT STARTED | — | |
@@ -24,10 +24,15 @@ Status values: NOT STARTED · IN PROGRESS · BLOCKED · COMPLETE · SKIPPED (opt
 - [x] Orchestrator runs end to end on stubs
 - [x] `brands.csv`: 10 brands, official domains verified, >= 3 keywords each
 - [x] `.env` not in git; fresh clone + install + test works (3 Dec, D:\tm_test)
-- [ ] `seed_links.csv` >= 30 links by 31 Dec (7 now)
+- [x] `seed_links.csv` >= 30 links (31 on 3 Dec: 12 high-risk, 18 needs-check, 1 uncertain)
 
 ## Continuous track: data capture
 | Date | Seed links total | Snapshots total |
 | --- | --- | --- |
 | 24 Nov | 7 | 0 |
-| 3 Dec | 7 | 0 |
+| 3 Dec | 31 (all 10 brands + non-brand + non-clothing clones) | 0 |
+
+## Notes for later phases
+- **P04/P06 brand check:** some clones copy brands that are NOT in our 10-brand list (Savy's, itel, Samco). The brand check must only fire for registry brands or an explicit "official" claim on a non-official domain; otherwise a real itel or Savy's site could be flagged. Add a test for this in P06.
+- **P02/P03:** many copies are Shopify subdomains (`*.myshopify.com`), which the keyword generator + DNS cannot find. Record as a discovery limitation (thesis 2.4 / 6.2).
+- **Pending checks:** Sapphire UK domain (sapphire-online.com?), Nishat UK (nishatlinen.uk.com vs nishatlinenuk.com), junaidjamshed.ae. Verify from each brand's own page before adding to brands.csv.
