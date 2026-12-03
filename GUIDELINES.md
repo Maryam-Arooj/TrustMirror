@@ -51,6 +51,24 @@ Always paste the **full** error (all lines), not just the last line.
 - Settings (model ID, weights, thresholds) live in `.env` or a `config.py`, not scattered in the code.
 - Print or log what each agent is doing (e.g. `[Domain] pksapphire.online → age 208 days`), which helps both debugging and the viva.
 
+## 5a. Folder rule: nothing is mixed (D-34)
+Every kind of file has exactly one home. Never put a file in another folder's home.
+
+| Folder | Only this goes here | Never here |
+| --- | --- | --- |
+| `backend/` | Python code of the app: API, orchestrator, agents, scoring, fetch, db, integrations | HTML, CSS, JavaScript, images, data files |
+| `frontend/` | Everything the user sees: `templates/` (HTML), `static/css/`, `static/js/`, `static/icons/`, PWA `manifest.json`, `service-worker.js` | Python code, data files |
+| `data/` | Input data only: CSV/JSON (brands, seed links, labels); `data/snapshots/` (not in git) | Code of any kind |
+| `scripts/` | Python scripts you run by hand (capture, labelling helpers, evaluation) | App code that the API imports |
+| `tests/` | pytest tests only | App code |
+| `models/` | Trained model files (`.joblib`) | Code, data CSVs |
+| `results/` | Numbers and charts for the thesis (CSV, PNG) | Code, input data |
+| `docs/` | Documentation and screenshots | Code |
+
+How the two sides talk: the **backend** sends data (JSON, or values for a template); the **frontend** decides how it looks. Backend Python never contains HTML strings, and frontend files never contain scoring or checking logic.
+
+`tests/test_structure.py` checks this rule automatically. If it fails, move the file to its correct folder.
+
 ## 6. Safe and legal scanning
 - Only **read** pages. Never log in, fill forms, add to cart, pay, or download files from a checked site.
 - Use polite speeds: crt.sh one query per brand per night; DNS checks with a timeout; at most 1 page request per second per site.
