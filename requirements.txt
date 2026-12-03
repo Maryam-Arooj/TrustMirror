@@ -1,0 +1,7 @@
+# P01 (December). More packages are added from P02 onwards (psycopg, google-genai, requests, bs4, ...).
+fastapi==0.162.5
+uvicorn==0.54.0
+pydantic==2.14.4
+python-dotenv==1.2.4
+httpx==0.29.0
+pytest==9.2.0
