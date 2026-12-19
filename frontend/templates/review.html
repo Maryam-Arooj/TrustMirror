@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ t('review_title') }}{% endblock %}
+{% block content %}
+<div class="narrow">
+  <div class="ph"><div><h1 class="h1">{{ t('review_title') }}</h1><p class="lead">{{ t('review_sub') }}</p></div></div>
+  <form class="card form" method="post" action="/review" id="reviewForm" novalidate>
+    <label class="label" for="domain">{{ t('f_domain') }}</label>
+    <input class="input mono" id="domain" name="domain" value="{{ domain }}" required maxlength="200">
+    <label class="label" for="name">{{ t('f_name') }}</label>
+    <input class="input" id="name" name="name" required maxlength="100" autocomplete="name">
+    <label class="label" for="email">{{ t('f_email') }}</label>
+    <input class="input" id="email" name="email" type="email" required maxlength="200" autocomplete="email" placeholder="name@shop.pk">
+    <label class="label" for="message">{{ t('f_message') }} <span class="dim small" id="count">0/2000</span></label>
+    <textarea class="input" id="message" name="message" rows="5" maxlength="2000" required></textarea>
+    <p class="field__error" id="formError" hidden></p>
+    <button class="btn btn--primary btn--big" type="submit"><i class="ti ti-send" aria-hidden="true"></i>{{ t('submit') }}</button>
+  </form>
+</div>
+{% endblock %}

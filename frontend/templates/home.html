@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% from "_macros.html" import score_chip, tone %}
+{% block title %}{{ t('hero_title_a') }} {{ t('hero_title_b') }}{% endblock %}
+{% block content %}
+{% set chip_tone = {'pksapphire.online':'high','glowlawn-sale.shop':'high','daraz.pk':'low','sapphireonline.pk':'official','wikipedia.org':'neutral','newstylehub.pk':'neutral','slowshop.pk':'neutral','abc-xyz-123':'neutral'} %}
+<section class="hero">
+  <span class="hero__kicker"><i class="ti ti-shield-check" aria-hidden="true"></i>{{ t('hero_kicker') }}</span>
+  <h1 class="hero__title">{{ t('hero_title_a') }} <span>{{ t('hero_title_b') }}</span></h1>
+  <p class="hero__sub">{{ t('hero_sub') }}</p>
+
+  <form class="scanbox" id="checkForm" action="/scan" method="get" novalidate>
+    {% if shared %}<p class="note note--accent" style="margin-bottom:10px"><i class="ti ti-share" aria-hidden="true"></i>{{ t('shared_banner') }}</p>{% endif %}
+    <div class="scanbox__row">
+      <label class="field" for="url">
+        <span class="sr-only" hidden>{{ t('link_label') }}</span>
+        <i class="ti ti-world" aria-hidden="true"></i>
+        <input id="url" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="{{ t('placeholder') }}" value="{{ prefill }}" aria-label="{{ t('link_label') }}" required>
+        <button type="button" class="field__paste" id="pasteBtn"><i class="ti ti-clipboard" aria-hidden="true"></i>{{ t('paste') }}</button>
+      </label>
+      <button class="btn btn--primary btn--big" type="submit"><i class="ti ti-radar" aria-hidden="true"></i>{{ t('analyze') }}</button>
+    </div>
+    <p class="field__error" id="urlError" hidden><i class="ti ti-alert-circle" aria-hidden="true"></i>{{ t('st_invalid_url_d') }}</p>
+    <div class="chips">
+      <span class="chips__label up">{{ t('try_demo') }}</span>
+      {% for ex in examples %}<a class="chip" href="/scan?url={{ ex|urlencode }}"><span class="dotc dotc--{{ chip_tone.get(ex, 'neutral') }}"></span>{{ ex }}</a>{% endfor %}
+    </div>
+  </form>
+
+  <div class="card checking" id="checking" hidden aria-live="polite">
+    <ol class="steps">
+      <li>{{ t('checking_1') }}</li><li>{{ t('checking_2') }}</li><li>{{ t('checking_3') }}</li><li>{{ t('checking_4') }}</li><li>{{ t('checking_5') }}</li>
+    </ol>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><i class="ti ti-list-check" aria-hidden="true"></i><b>9</b><span>{{ t('stat_checks') }}</span></div>
+  <div class="stat"><i class="ti ti-robot" aria-hidden="true"></i><b>5</b><span>{{ t('stat_agents') }}</span></div>
+  <div class="stat"><i class="ti ti-building-store" aria-hidden="true"></i><b>10</b><span>{{ t('stat_brands') }}</span></div>
+  <div class="stat"><i class="ti ti-language" aria-hidden="true"></i><b>EN · UR</b><span>{{ t('stat_lang') }}</span></div>
+</div>
+
+<div class="home-grid">
+  <section class="card">
+    <div class="card__h"><h2><i class="ti ti-history" aria-hidden="true"></i>{{ t('recent_scans') }}</h2><a class="btn btn--ghost btn--sm" href="/history">{{ t('view_all') }}</a></div>
+    <ul class="recent">
+      {% for r in recent %}
+      <li><a href="/report/{{ r.scan_id }}">
+        {{ score_chip(r) }}
+        {% if thumb(r.domain) %}<img class="rthumb" src="{{ thumb(r.domain) }}" alt="" loading="lazy" width="64" height="45">{% endif %}
+        <span class="recent__d"><b>{{ r.domain or r.input_url or t('empty_link') }}</b><span class="mono">{{ r.scan_id }} · {{ r.checked_at }}</span></span>
+        <i class="ti ti-chevron-right dim" aria-hidden="true"></i>
+      </a></li>
+      {% else %}
+      <li class="empty"><i class="ti ti-radar" aria-hidden="true"></i>{{ t('no_scans') }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="card" id="how">
+    <div class="card__h"><h2><i class="ti ti-topology-star-3" aria-hidden="true"></i>{{ t('how_title') }}</h2></div>
+    <ol class="pipeline">
+      {% for i, icon in [(1,'ti-radar'),(2,'ti-world-search'),(3,'ti-file-search'),('s','ti-photo-scan'),(4,'ti-scale')] %}
+      <li><span class="pipeline__i"><i class="ti {{ icon }}" aria-hidden="true"></i></span><div><h3>{{ t('step' ~ i ~ '_t') }}</h3><p>{{ t('step' ~ i ~ '_d') }}</p></div></li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="card">
+    <div class="card__h"><h2><i class="ti ti-checklist" aria-hidden="true"></i>{{ t('checks_title') }}</h2><span class="count">{{ t('weight') }}</span></div>
+    <ul class="checks9">
+      {% for c in checks %}<li><span>{{ t('c_' ~ c) }}</span><span class="w">{{ weights[c] }}</span></li>{% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{{ t('dom_title') }}{% endblock %}
+{% block content %}
+<div class="ph">
+  <div class="ph__kick up">{{ t('grp_brand') }} <span class="badge badge--demo"><i class="ti ti-flask" aria-hidden="true"></i>{{ t('demo_badge') }}</span></div>
+  <div><h1 class="h1">{{ t('dom_title') }}</h1><p class="lead">{{ t('dom_sub') }}</p></div>
+</div>
+<section class="card">
+  <div class="filters" id="filters">
+    <label class="in"><i class="ti ti-search" aria-hidden="true"></i><input type="search" id="fq" placeholder="{{ t('search_domains') }}" aria-label="{{ t('search_domains') }}"></label>
+    <select id="fb" aria-label="{{ t('all_brands') }}"><option value="">{{ t('all_brands') }}</option>
+      {% for c in o.cards %}<option value="{{ c.brand }}" {% if brand_filter == c.slug %}selected{% endif %}>{{ c.brand }}</option>{% endfor %}
+      <option value="__other">{{ t('other_brands') }}</option><option value="No brand">{{ t('no_brand') }}</option></select>
+    <select id="fs" aria-label="{{ t('all_status') }}"><option value="">{{ t('all_status') }}</option>
+      {% for k in ['reported','pending','manual'] %}<option value="{{ k }}">{{ t('s_' ~ k) }}</option>{% endfor %}</select>
+    <select id="fo" aria-label="{{ t('all_sources') }}"><option value="">{{ t('all_sources') }}</option>
+      {% for k, n in o.charts.by_source %}<option value="{{ k }}">{{ k }} ({{ n }})</option>{% endfor %}</select>
+  </div>
+  <div class="card__h"><h2><i class="ti ti-world-search" aria-hidden="true"></i>{{ t('dom_title') }}</h2><span class="count"><span id="shown">{{ o.all_sites|length }}</span> / {{ o.all_sites|length }} {{ t('shown') }}</span></div>
+  <div class="table-scroll">
+    <table class="table dtable">
+      <thead><tr><th>{{ t('th_domain') }}</th><th>{{ t('th_status') }}</th><th>{{ t('th_similarity') }}</th><th>{{ t('th_source') }}</th><th>{{ t('th_first') }}</th><th></th></tr></thead>
+      <tbody id="rows">
+      {% set brand_names = o.cards|map(attribute='brand')|list %}
+      {% for s in o.all_sites %}
+        <tr data-i="{{ loop.index0 }}" data-q="{{ s.domain }}" data-brand="{{ s.target if (s.target in brand_names or s.target == 'No brand') else '__other' }}" data-status="{{ s.status }}" data-source="{{ s.source }}" tabindex="0">
+          <td class="dom"><b>{{ s.domain }}</b><span>{{ s.target }}</span></td>
+          <td><span class="st st--{{ s.status }}">{{ s.status_en if lang == 'en' else s.status_ur }}</span></td>
+          <td><span class="sim"><span class="simbar {{ 'simbar--low' if s.similarity < 80 }}"><span style="width: {{ s.similarity }}%"></span></span><b>{{ s.similarity }}%</b></span></td>
+          <td class="nowrap">{{ s.source }}</td>
+          <td class="mono small dim nowrap">{{ s.first_seen }}</td>
+          <td class="nowrap"><button class="btn btn--ghost btn--sm" type="button" data-open="{{ loop.index0 }}">{{ t('details') }}</button></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <div class="empty" id="noMatch" hidden><i class="ti ti-filter-off" aria-hidden="true"></i>{{ t('no_match') }}</div>
+  </div>
+</section>
+
+<div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="drawer__p">
+    <div class="drawer__h">
+      <span class="kpi__i" style="position:static;background:var(--high-bg);color:var(--high)"><i class="ti ti-world-exclamation" aria-hidden="true"></i></span>
+      <div><h2 id="dTitle">{{ t('dom_title') }}</h2><p id="dDomain"></p></div>
+      <button class="icon-btn" type="button" id="dClose" aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button>
+    </div>
+    <div class="drawer__b">
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><span id="dStatus"></span></div>
+      <div class="dgrid">
+        <div class="dbox"><span>{{ t('d_target') }}</span><b id="dTarget"></b></div>
+        <div class="dbox"><span>{{ t('d_official') }}</span><b id="dOfficial" class="mono"></b></div>
+        <div class="dbox"><span>{{ t('d_found') }}</span><b id="dFound" class="mono"></b></div>
+        <div class="dbox"><span>{{ t('d_source') }}</span><b id="dSource"></b></div>
+        <div class="dbox"><span>{{ t('k_tld') }}</span><b id="dTld" class="mono"></b></div>
+        <div class="dbox"><span>{{ t('d_platform') }}</span><b id="dPlatform"></b></div>
+      </div>
+      <div class="dbox"><span>{{ t('th_similarity') }}</span><b id="dSim" class="mono"></b><div class="simbar" id="dSimBar"><span></span></div></div>
+      <div class="dnote"><span>{{ t('d_factors') }}</span><ul class="factors" id="dFactors"></ul></div>
+      <div class="dnote"><span>{{ t('d_note') }}</span><div id="dNote"></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn btn--primary" id="dScan" href="#"><i class="ti ti-radar" aria-hidden="true"></i>{{ t('scan_now') }}</a>
+        <a class="btn btn--ghost" id="dEvidence" href="#" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link" aria-hidden="true"></i>{{ t('d_evidence') }}</a>
+      </div>
+      <p class="dim small" style="margin:0">{{ t('lexical_note') }}</p>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="siteData">{{ o.all_sites|tojson }}</script>
+<script type="application/json" id="siteText">{{ {'reported': t('s_reported'), 'pending': t('s_pending'), 'manual': t('s_manual'), 'own': t('own_domain'), 'none': t('none')}|tojson }}</script>
+{% endblock %}

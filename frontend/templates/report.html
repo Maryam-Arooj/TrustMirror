@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+{% from "_macros.html" import gauge, state_badge, signal_pill, fmt, tone, world %}
+{% block title %}{{ t('report_title') }} · {{ r.domain or r.input_url or '—' }}{% endblock %}
+{% block content %}
+{% set tn = tone(r) %}
+{% set I = r.intel or {} %}{% set W = I.whois or {} %}{% set S = I.ssl or {} %}{% set D = I.dns or {} %}{% set SV = I.server or {} %}{% set H = I.http or {} %}{% set C = I.content or {} %}{% set L = r.lexical or {} %}
+{% set icon_of = {'domain_age':'ti-calendar-time','owner':'ti-user-off','brand':'ti-tag','contact':'ti-address-book','payment':'ti-cash','price':'ti-discount','return_policy':'ti-arrow-back-up','reviews':'ti-message-dots','social':'ti-share-3'} %}
+{% set is_demo = r.demo and r.state not in ('official', 'invalid_url') %}
+
+<div class="rep-head">
+  <div class="rep-head__l">
+    <a class="icon-btn no-print" href="/" aria-label="{{ t('back') }}"><i class="ti ti-arrow-left" aria-hidden="true"></i></a>
+    <div>
+      <h1 class="h1">{{ t('report_title') }}</h1>
+      <div class="rep-head__meta">
+        <span>{{ t('scan_id') }}: <b>{{ r.scan_id }}</b></span>
+        <span>{{ t('created') }}: <b>{{ r.checked_at }}</b></span>
+        <span>{{ t('status') }}: <b class="ok">{{ t('completed') }}</b></span>
+        {% if is_demo %}<span class="badge badge--demo"><i class="ti ti-flask" aria-hidden="true"></i>{{ t('demo_badge') }}</span>{% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="urlbox">
+    <span class="urlbox__fav" aria-hidden="true">{{ (r.domain or '?')[:1] }}</span>
+    <span class="urlbox__t"><b>{{ r.domain or r.input_url or '—' }}</b><span>{{ H.final_url or (r.input_url or '') }}</span></span>
+  </div>
+</div>
+
+<div class="rep-head__actions" style="margin-bottom:14px">
+  <button class="btn btn--primary" type="button" id="printBtn"><i class="ti ti-file-download" aria-hidden="true"></i>{{ t('export_pdf') }}</button>
+  {% if r.input_url %}<a class="btn btn--ghost" href="/scan?url={{ r.input_url|urlencode }}"><i class="ti ti-refresh" aria-hidden="true"></i>{{ t('rescan') }}</a>{% endif %}
+  {% if r.domain %}<button class="btn btn--ghost" type="button" id="shareBtn" data-url="{{ share_url }}" data-copied="{{ t('copied') }}"><i class="ti ti-share" aria-hidden="true"></i>{{ t('share') }}</button>{% endif %}
+</div>
+
+{# ---------- verdict banner ---------- #}
+{% if r.state == 'scored' %}
+  {% if r.brand and r.official_link %}
+  <div class="banner banner--{{ tn }}"><i class="ti ti-alert-octagon" aria-hidden="true"></i><div>
+    <h2>{{ t('lvl_' ~ r.level) }} · {{ t('copies_name', brand=r.brand) }}</h2>
+    <p>{{ t('not_official_d', brand=r.brand) }} <a href="{{ r.official_link }}" target="_blank" rel="noopener noreferrer">{{ r.official_link.replace('https://','') }} <i class="ti ti-external-link" aria-hidden="true" style="font-size:14px"></i></a></p>
+  </div></div>
+  {% else %}
+  <div class="banner banner--{{ tn }}"><i class="ti {{ 'ti-alert-octagon' if r.level == 'High' else 'ti-alert-triangle' if r.level == 'Medium' else 'ti-shield-check' }}" aria-hidden="true"></i><div>
+    <h2>{{ t('lvl_' ~ r.level) }}</h2><p>{{ t('sum_' ~ r.level) }}</p>
+  </div></div>
+  {% endif %}
+{% elif r.state == 'official' %}
+  <div class="banner banner--official"><i class="ti ti-rosette-discount-check" aria-hidden="true"></i><div><h2>{{ t('st_official_t', brand=r.brand) }}</h2><p>{{ t('st_official_d') }}</p></div></div>
+{% else %}
+  <div class="banner banner--neutral"><i class="ti ti-help-circle" aria-hidden="true"></i><div><h2>{{ t('st_' ~ r.state ~ '_t') }}</h2><p>{{ t('st_' ~ r.state ~ '_d') }}</p></div></div>
+{% endif %}
+
+<div class="rep-grid">
+  {# ---------- left column ---------- #}
+  <div class="grid">
+    <section class="card scorebox">
+      {% if r.state == 'official' %}{{ gauge(None, 'official', 'lg', 'ti-rosette-discount-check') }}
+      {% elif r.state == 'scored' %}{{ gauge(r.score, tn) }}
+      {% else %}{{ gauge(None, 'neutral', 'lg', 'ti-help-circle') }}{% endif %}
+      {{ state_badge(r, t) }}
+      {% if r.state == 'scored' %}
+      <div class="tbar">
+        <div class="tbar__top"><span>{{ t('threat_level') }}</span><b>{{ r.score }} / 100</b></div>
+        <div class="tbar__track"><span class="tbar__mark" style="left: {{ r.score }}%"></span></div>
+        <div class="tbar__lbl"><span>0 · {{ t('lvl_Low') }}</span><span>30 · {{ t('lvl_Medium') }}</span><span>60 · {{ t('lvl_High') }} · 100</span></div>
+      </div>
+      {% endif %}
+      <div class="minis">
+        <div class="mini"><b>{{ r.known_checks or 0 }}/9</b><span>{{ t('checks_known') }}</span></div>
+        <div class="mini"><b>{{ (r.confidence ~ '%') if r.confidence is not none else '—' }}</b><span>{{ t('confidence') }}</span></div>
+      </div>
+    </section>
+
+    {% if r.state == 'scored' %}
+    <section class="card">
+      <div class="card__h"><h2><i class="ti ti-alert-triangle" aria-hidden="true"></i>{{ t('risk_indicators') }}</h2><span class="count">{{ r.reasons|length }}</span></div>
+      <ul class="ind">
+        {% for x in r.reasons %}
+        <li class="ind--{{ 'high' if x.points >= x.weight else 'medium' }}">
+          <i class="ti {{ icon_of.get(x.check, 'ti-point') }}" aria-hidden="true"></i>
+          <div class="ind__b"><p class="ind__t">{{ x.en if lang == 'en' else x.ur }}</p>{% if x.evidence %}<p class="ind__ev">{{ x.evidence }}</p>{% endif %}</div>
+          <span class="ind__pts">+{{ fmt(x.points) }}</span>
+        </li>
+        {% else %}<li class="ind--pass"><i class="ti ti-circle-check" aria-hidden="true"></i><div class="ind__b"><p class="ind__t">{{ t('no_indicators') }}</p></div></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% if r.passed %}
+    <section class="card">
+      <div class="card__h"><h2><i class="ti ti-circle-check" aria-hidden="true"></i>{{ t('passed_checks') }}</h2><span class="count">{{ r.passed|length }}</span></div>
+      <ul class="ind">
+        {% for b in r.passed %}<li class="ind--pass"><i class="ti ti-circle-check" aria-hidden="true"></i><div class="ind__b"><p class="ind__t">{{ t('c_' ~ b.check) }}</p>{% if b.value_found %}<p class="ind__ev">{{ b.value_found }}</p>{% endif %}</div></li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    {% elif r.state in ('not_enough_data', 'unreachable') %}
+    {% set worked = r.breakdown|selectattr('points', 'ne', none)|list %}
+    <section class="card">
+      <div class="card__h"><h2><i class="ti ti-list-check" aria-hidden="true"></i>{{ t('checks_that_worked') }}</h2><span class="count">{{ worked|length }}</span></div>
+      <ul class="ind">
+        {% for b in worked %}<li class="ind--{{ 'high' if b.signal == 1 else 'medium' if b.signal == 0.5 else 'pass' }}"><i class="ti {{ icon_of.get(b.check, 'ti-point') }}" aria-hidden="true"></i><div class="ind__b"><p class="ind__t">{{ t('c_' ~ b.check) }}</p><p class="ind__ev">{{ b.value_found }}</p></div>{{ signal_pill(b.signal, t) }}</li>
+        {% else %}<li class="ind--pass"><i class="ti ti-info-circle" aria-hidden="true"></i><div class="ind__b"><p class="ind__t">{{ t('none_worked') }}</p></div></li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </div>
+
+  {# ---------- right column: tabs ---------- #}
+  <section class="card" data-tabs>
+    <div class="tabs" role="tablist" aria-label="{{ t('report_title') }}">
+      {% set tabs = [('ov','ti-layout-grid',t('tab_overview')),('domain','ti-world',t('tab_domain')),('ssl','ti-certificate',t('tab_ssl')),('dns','ti-server-2',t('tab_dns')),('content','ti-file-text',t('tab_content')),('sim','ti-photo-scan',t('rep_sim')),('geo','ti-map-pin',t('tab_geo')),('shot','ti-photo',t('tab_shot')),('calc','ti-calculator',t('tab_calc'))] %}
+      {% for key, icon, label in tabs %}<button class="tab" role="tab" id="tab-{{ key }}" aria-controls="p-{{ key }}" aria-selected="{{ 'true' if loop.first else 'false' }}" {% if not loop.first %}tabindex="-1"{% endif %}><i class="ti {{ icon }}" aria-hidden="true"></i>{{ label }}</button>{% endfor %}
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-ov" aria-labelledby="tab-ov">
+      <h3 class="print-only">{{ t('tab_overview') }}</h3>
+      <div class="ov">
+        <div class="ov__c"><i class="ti ti-calendar-time" aria-hidden="true"></i><span>{{ t('ov_age') }}</span><b class="{{ 'bad' if W.created and r.breakdown and (r.breakdown|selectattr('check','eq','domain_age')|first).signal == 1 else 'warn' if W.created and r.breakdown and (r.breakdown|selectattr('check','eq','domain_age')|first).signal == 0.5 else '' }}">{{ W.created or t('not_checked') }}</b></div>
+        <div class="ov__c"><i class="ti ti-user-off" aria-hidden="true"></i><span>{{ t('ov_owner') }}</span><b class="{{ 'bad' if W.privacy else 'good' if W.privacy is sameas false else '' }}">{{ t('hidden') if W.privacy else t('visible') if W.privacy is sameas false else t('not_checked') }}</b></div>
+        <div class="ov__c"><i class="ti ti-fingerprint" aria-hidden="true"></i><span>{{ t('ov_similarity') }}</span><b class="{{ 'bad' if L.similarity and L.similarity >= 80 and r.state != 'official' else '' }}">{{ (L.similarity ~ '%') if L.similarity is defined else '—' }}{% if L.closest_official %} <span class="dim small" style="display:inline;text-transform:none;letter-spacing:0">· {{ L.closest_official }}</span>{% endif %}</b>
+          <div class="simbar {{ 'simbar--low' if (L.similarity or 0) < 80 or r.state == 'official' }}"><span style="width: {{ L.similarity or 0 }}%"></span></div></div>
+        <div class="ov__c"><i class="ti ti-certificate" aria-hidden="true"></i><span>{{ t('ov_ssl') }}</span><b class="{{ 'warn' if S.days_left is defined and S.days_left < 60 else 'good' if S.valid else '' }}">{{ (S.days_left ~ ' ' ~ t('days_left')) if S.days_left is defined else t('not_checked') }}</b></div>
+        <div class="ov__c"><i class="ti ti-server-2" aria-hidden="true"></i><span>{{ t('ov_hosting') }}</span><b>{{ SV.isp or L.platform or t('not_checked') }}</b></div>
+        <div class="ov__c"><i class="ti ti-cash" aria-hidden="true"></i><span>{{ t('ov_payment') }}</span><b class="{{ 'good' if C.payment and 'Cash on delivery' in C.payment else 'bad' if C.payment else '' }}">{{ C.payment|join(', ') if C.payment else t('not_checked') }}</b></div>
+      </div>
+      {% if L.factors %}
+      <h3 style="margin-top:18px">{{ t('lexical') }}</h3>
+      <ul class="factors">{% for f in L.factors %}<li><span class="sev sev--{{ f.severity }}"></span>{{ f.text }}</li>{% endfor %}</ul>
+      <p class="dim small" style="margin:8px 0 0">{{ t('lexical_note') }}</p>
+      {% endif %}
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-domain" aria-labelledby="tab-domain" hidden>
+      <h3>{{ t('tab_domain') }}</h3>
+      {% if W %}
+      <dl class="kv">
+        <dt>{{ t('k_domain') }}</dt><dd class="mono">{{ r.domain }}</dd>
+        <dt>{{ t('k_registrar') }}</dt><dd>{{ W.registrar }}</dd>
+        <dt>{{ t('k_created') }}</dt><dd class="mono">{{ W.created }}</dd>
+        <dt>{{ t('k_expires') }}</dt><dd class="mono">{{ W.expires or '—' }}</dd>
+        <dt>{{ t('k_owner') }}</dt><dd>{{ t('hidden') ~ ' (' ~ t('privacy_service') ~ ')' if W.privacy else t('visible') }}</dd>
+        <dt>{{ t('k_country') }}</dt><dd>{{ W.country or '—' }}</dd>
+        <dt>{{ t('k_source') }}</dt><dd>{{ W.source or '—' }}</dd>
+      </dl>
+      {% else %}<div class="empty"><i class="ti ti-world-off" aria-hidden="true"></i>{{ t('not_checked_long') }}</div>{% endif %}
+      <h3 style="margin-top:18px">{{ t('lexical') }}</h3>
+      <dl class="kv">
+        <dt>{{ t('k_name') }}</dt><dd class="mono">{{ L.label or '—' }}</dd>
+        <dt>{{ t('k_tld') }}</dt><dd class="mono">.{{ L.tld or '—' }}</dd>
+        <dt>{{ t('k_platform') }}</dt><dd>{{ L.platform or t('own_domain') }}</dd>
+        <dt>{{ t('k_closest') }}</dt><dd>{{ L.closest_brand or '—' }}{% if L.closest_official %} · <span class="mono">{{ L.closest_official }}</span>{% endif %}</dd>
+        <dt>{{ t('ov_similarity') }}</dt><dd class="mono">{{ L.similarity }}%</dd>
+      </dl>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-ssl" aria-labelledby="tab-ssl" hidden>
+      <h3>{{ t('tab_ssl') }}</h3>
+      {% if S %}
+      <dl class="kv">
+        <dt>{{ t('k_valid') }}</dt><dd>{% if S.valid %}<span class="badge badge--low"><i class="ti ti-lock" aria-hidden="true"></i>{{ t('valid') }}</span>{% else %}<span class="badge badge--high">{{ t('invalid') }}</span>{% endif %}</dd>
+        <dt>{{ t('k_issuer') }}</dt><dd>{{ S.issuer }}</dd>
+        <dt>{{ t('k_from') }}</dt><dd class="mono">{{ S.valid_from }}</dd>
+        <dt>{{ t('k_to') }}</dt><dd class="mono">{{ S.valid_to }}</dd>
+        <dt>{{ t('k_days') }}</dt><dd class="mono">{{ S.days_left }}</dd>
+      </dl>
+      <p class="dim small" style="margin:10px 0 0">{{ t('ssl_note') }}</p>
+      {% else %}<div class="empty"><i class="ti ti-certificate-off" aria-hidden="true"></i>{{ t('not_checked_long') }}</div>{% endif %}
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-dns" aria-labelledby="tab-dns" hidden>
+      <h3>{{ t('tab_dns') }}</h3>
+      {% if D or SV %}
+      <dl class="kv">
+        {% for rec in ['A','NS','MX'] %}<dt>{{ rec }} {{ t('records') }}</dt><dd><span class="tags">{% for v in D.get(rec, []) %}<span class="tag">{{ v }}</span>{% else %}<span class="dim">{{ t('none') }}</span>{% endfor %}</span></dd>{% endfor %}
+        <dt>{{ t('k_ip') }}</dt><dd class="mono">{{ SV.ip or '—' }}</dd>
+        <dt>{{ t('k_isp') }}</dt><dd>{{ SV.isp or '—' }}</dd>
+        <dt>{{ t('k_asn') }}</dt><dd class="mono">{{ SV.asn or '—' }}</dd>
+        <dt>{{ t('k_location') }}</dt><dd>{{ SV.country or '—' }}</dd>
+        <dt>{{ t('k_http') }}</dt><dd class="mono">{{ H.status or H.error or '—' }}</dd>
+        <dt>{{ t('k_redirects') }}</dt><dd class="mono">{{ H.redirects|join(' · ') if H.redirects else t('none') }}</dd>
+      </dl>
+      {% else %}<div class="empty"><i class="ti ti-server-off" aria-hidden="true"></i>{{ t('not_checked_long') }}</div>{% endif %}
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-content" aria-labelledby="tab-content" hidden>
+      <h3>{{ t('tab_content') }}</h3>
+      {% if C %}
+      <dl class="kv">
+        <dt>{{ t('k_title') }}</dt><dd>{{ C.title or '—' }}</dd>
+        <dt>{{ t('k_detected_brand') }}</dt><dd>{{ C.detected_brand or t('none') }}</dd>
+        <dt>{{ t('k_category') }}</dt><dd>{{ C.category or '—' }}</dd>
+        <dt>{{ t('ov_payment') }}</dt><dd><span class="tags">{% for v in C.payment or [] %}<span class="tag">{{ v }}</span>{% else %}<span class="dim">{{ t('not_found') }}</span>{% endfor %}</span></dd>
+        <dt>{{ t('k_contacts') }}</dt><dd><span class="tags">{% for v in C.contacts or [] %}<span class="tag">{{ v }}</span>{% else %}<span class="dim">{{ t('not_found') }}</span>{% endfor %}</span></dd>
+        <dt>{{ t('k_claims') }}</dt><dd>{{ C.claims|join(', ') if C.claims else t('none') }}</dd>
+      </dl>
+      <p class="dim small" style="margin:10px 0 0">{{ t('content_note') }}</p>
+      {% else %}<div class="empty"><i class="ti ti-file-off" aria-hidden="true"></i>{{ t('not_checked_long') }}</div>{% endif %}
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-sim" aria-labelledby="tab-sim" hidden>
+      <h3>{{ t('rep_sim') }}</h3>
+      {% if sim %}
+      <div class="simmini">
+        <div class="simmini__score simmini__score--{{ sim.verdict }}"><b class="mono">{{ sim.score }}</b><span>/100</span></div>
+        <div><b>{{ t('sim_v_' ~ sim.verdict) }}</b><p class="dim small" style="margin:2px 0 0"><span class="mono">{{ sim.candidate }}</span> ↔ <span class="mono">{{ sim.official }}</span></p></div>
+      </div>
+      {% for key, lbl in [('url', t('an_url')), ('visual', t('an_visual')), ('structure', t('an_structure')), ('content', t('an_content'))] %}
+      <div class="simrow"><span>{{ lbl }}{% if key == 'url' %} <span class="real">{{ t('real') }}</span>{% endif %}</span><div class="simbar {{ 'simbar--low' if sim.scores[key] < 0.7 }}"><span style="width: {{ (sim.scores[key] * 100)|round(1) }}%"></span></div><b class="mono">{{ (sim.scores[key] * 100)|round|int }}%</b></div>
+      {% endfor %}
+      <p class="dim small">{{ sim.logo }} · {{ sim.layout }}</p>
+      <a class="btn btn--ghost btn--sm" href="/similarity?c={{ sim.candidate }}"><i class="ti ti-arrows-diff" aria-hidden="true"></i>{{ t('rep_sim_open') }}</a>
+      {% else %}<div class="empty"><i class="ti ti-photo-scan" aria-hidden="true"></i>{{ t('rep_sim_none') }}</div>{% endif %}
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-geo" aria-labelledby="tab-geo" hidden>
+      <h3>{{ t('tab_geo') }}</h3>
+      {% if geo %}
+      <div class="mapwrap">
+        {% call world('', 'map--report') %}
+          {% if geo.arc %}<path d="{{ geo.arc }}" class="arc arc--reported arc--solo"/>{% endif %}
+          {% if geo.server %}<g class="hub"><circle class="ping-static ping-static--red" cx="{{ geo.server.x }}" cy="{{ geo.server.y }}" r="10"/><circle class="hub__dot" cx="{{ geo.server.x }}" cy="{{ geo.server.y }}" r="5"/><text x="{{ geo.server.x }}" y="{{ geo.server.y - 14 }}" text-anchor="middle">{{ t('geo_server') }}: {{ geo.server.country }}</text></g>{% endif %}
+          <g class="origin origin--big"><circle class="ping-static" cx="{{ geo.brand.x }}" cy="{{ geo.brand.y }}" r="10"/><circle cx="{{ geo.brand.x }}" cy="{{ geo.brand.y }}" r="5"/><text x="{{ geo.brand.x + 10 }}" y="{{ geo.brand.y + 16 }}">{{ (geo.brand.brand ~ ' · ') if geo.brand.brand else '' }}{{ geo.brand.city }}</text></g>
+        {% endcall %}
+      </div>
+      <div class="ov" style="margin-top:12px">
+        {% if geo.server %}<div class="ov__c"><i class="ti ti-server-2" aria-hidden="true"></i><span>{{ t('geo_server') }}</span><b>{{ geo.server.city }}, {{ geo.server.country }}</b></div>{% endif %}
+        <div class="ov__c"><i class="ti ti-building-store" aria-hidden="true"></i><span>{{ t('geo_brand') if geo.brand.brand else t('geo_buyers') }}</span><b>{{ geo.brand.city }}, Pakistan</b></div>
+        {% if geo.km is not none %}<div class="ov__c"><i class="ti ti-ruler-measure" aria-hidden="true"></i><span>{{ t('geo_distance') }}</span><b class="warn">{{ '{:,}'.format(geo.km) }} km</b></div>{% endif %}
+      </div>
+      <p class="dim small" style="margin:10px 0 0">{{ t('geo_note') }}</p>
+      {% else %}<div class="empty"><i class="ti ti-map-pin-off" aria-hidden="true"></i>{{ t('not_checked_long') }}</div>{% endif %}
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-shot" aria-labelledby="tab-shot" hidden>
+      <h3>{{ t('tab_shot') }}</h3>
+      {% if shot %}
+      <figure class="browser">
+        <div class="wf__bar"><span></span><span></span><span></span><b class="mono">https://{{ r.domain }}</b>{% if r.state != 'official' %}<span class="badge badge--demo" style="margin-left:auto;font-size:10px;padding:1px 7px">{{ t('demo_badge') }}</span>{% endif %}</div>
+        <a class="shotbox" href="{{ shot.img }}" target="_blank" rel="noopener">
+          <img src="{{ shot.img }}" alt="Demo screenshot of {{ r.domain }}" loading="lazy" width="1280" height="900">
+          {% for m in shot.marks %}<span class="mark" style="left:{{ m.x }}%;top:{{ m.y }}%;width:{{ m.w }}%;height:{{ m.h }}%"><em>{{ loop.index }}</em></span>{% endfor %}
+        </a>
+      </figure>
+      {% if shot.marks %}<p class="small" style="margin:12px 0 6px"><b>{{ t('shot_marks') }}</b></p><ol class="marklist marklist--flat">{% for m in shot.marks %}<li><em>{{ loop.index }}</em>{{ m.label }}</li>{% endfor %}</ol>
+      {% else %}<p class="note note--info" style="margin-top:12px"><i class="ti ti-circle-check" aria-hidden="true"></i>{{ t('shot_clean') }}</p>{% endif %}
+      <p class="dim small" style="margin:10px 0 0">{{ t('shot_demo_note') }}</p>
+      {% else %}
+      <div class="shot"><i class="ti ti-camera-off" aria-hidden="true"></i><b style="color:var(--tx)">{{ t('shot_t') }}</b><span class="small">{{ t('shot_d') }}</span></div>
+      {% endif %}
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-calc" aria-labelledby="tab-calc" hidden>
+      <h3>{{ t('tab_calc') }}</h3>
+      {% if r.breakdown %}
+      <div class="table-scroll">
+        <table class="table">
+          <thead><tr><th>{{ t('th_check') }}</th><th>{{ t('th_found') }}</th><th>{{ t('th_signal') }}</th><th class="num">{{ t('th_weight') }}</th><th class="num">{{ t('th_points') }}</th></tr></thead>
+          <tbody>
+          {% for b in r.breakdown %}
+            <tr class="{{ 'is-out' if b.points is none }}"><td class="nowrap">{{ t('c_' ~ b.check) }}</td><td class="muted small">{{ b.value_found }}</td><td>{{ signal_pill(b.signal, t) }}</td><td class="num mono">{{ b.weight if b.points is not none else '—' }}</td><td class="num mono">{{ fmt(b.points) if b.points is not none else '—' }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if r.state == 'scored' %}<p class="formula">Risk = 100 × Σ(w·s) ÷ Σw = 100 × {{ fmt(r.sum_ws) }} ÷ {{ r.sum_w }} = <b>{{ r.score }}</b></p>{% endif %}
+      <p class="dim small" style="margin:6px 0 0">{{ t('formula_note') }} Low 0–29 · Medium 30–59 · High 60–100.</p>
+      {% else %}<div class="empty"><i class="ti ti-calculator-off" aria-hidden="true"></i>{{ t('no_score_state') }}</div>{% endif %}
+    </div>
+  </section>
+</div>
+
+{% if is_demo %}<p class="note note--demo" style="margin-top:14px"><i class="ti ti-flask" aria-hidden="true"></i>{{ t('demo_note') }}</p>{% endif %}
+<div class="rep-foot">
+  <a class="btn btn--ghost" href="/"><i class="ti ti-radar" aria-hidden="true"></i>{{ t('check_another') }}</a>
+  {% if r.state == 'scored' %}<a class="owner" href="/review?domain={{ r.domain|urlencode }}">{{ t('owner_q') }}</a>{% endif %}
+</div>
+{% endblock %}

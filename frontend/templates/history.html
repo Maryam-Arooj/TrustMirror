@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_macros.html" import score_chip, state_badge %}
+{% block title %}{{ t('hist_title') }}{% endblock %}
+{% block content %}
+<div class="ph"><div><h1 class="h1">{{ t('hist_title') }}</h1><p class="lead">{{ t('hist_sub') }}</p></div></div>
+<section class="card">
+  <div class="card__h"><h2><i class="ti ti-history" aria-hidden="true"></i>{{ t('hist_title') }}</h2><span class="count">{{ scans|length }} {{ t('total') }}</span></div>
+  <div class="table-scroll">
+    <table class="table">
+      <thead><tr><th>{{ t('th_score') }}</th><th>{{ t('th_domain') }}</th><th>{{ t('th_result') }}</th><th>{{ t('th_scan') }}</th><th>{{ t('th_time') }}</th><th></th></tr></thead>
+      <tbody>
+      {% for r in scans %}
+        <tr>
+          <td>{{ score_chip(r) }}</td>
+          <td class="mono nowrap"><span class="hdom">{% if thumb(r.domain) %}<img class="rthumb" src="{{ thumb(r.domain) }}" alt="" loading="lazy" width="64" height="45">{% endif %}{{ r.domain or r.input_url or t('empty_link') }}</span></td>
+          <td>{{ state_badge(r, t) }}</td>
+          <td class="mono small dim nowrap">{{ r.scan_id }}</td>
+          <td class="small dim nowrap">{{ r.checked_at }}</td>
+          <td><a class="btn btn--ghost btn--sm" href="/report/{{ r.scan_id }}">{{ t('open') }}</a></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6"><div class="empty"><i class="ti ti-radar" aria-hidden="true"></i>{{ t('no_scans') }}</div></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

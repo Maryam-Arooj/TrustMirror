@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "_macros.html" import donut, bars %}
+{% block title %}{{ t('dash_title') }}{% endblock %}
+{% block content %}
+{% set scol = {'reported':'#FF5C6C','pending':'#F2B544','manual':'#8A9BB8'} %}
+<div class="ph">
+  <div class="ph__kick up">{{ t('grp_brand') }} <span class="badge badge--demo"><i class="ti ti-flask" aria-hidden="true"></i>{{ t('demo_badge') }}</span></div>
+  <div><h1 class="h1">{{ t('dash_title') }}</h1><p class="lead">{{ t('dash_sub') }}</p></div>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><span class="kpi__i"><i class="ti ti-world-search" aria-hidden="true"></i></span><span>{{ t('k_sites') }}</span><b>{{ o.totals.tracked }}</b><small>{{ t('k_sites_s') }}</small></div>
+  <div class="kpi kpi--high"><span class="kpi__i"><i class="ti ti-alert-octagon" aria-hidden="true"></i></span><span>{{ t('k_reported') }}</span><b>{{ o.totals.reported }}</b><small>{{ t('k_reported_s') }}</small></div>
+  <div class="kpi kpi--med"><span class="kpi__i"><i class="ti ti-hourglass" aria-hidden="true"></i></span><span>{{ t('k_pending') }}</span><b>{{ o.totals.pending }}</b><small>{{ t('k_pending_s') }}</small></div>
+  <div class="kpi kpi--off"><span class="kpi__i"><i class="ti ti-shield-check" aria-hidden="true"></i></span><span>{{ t('k_brands') }}</span><b>{{ o.totals.brands }}</b><small>{{ t('k_brands_s') }}</small></div>
+</div>
+
+<div class="charts">
+  <section class="card">
+    <div class="card__h"><h2><i class="ti ti-chart-donut" aria-hidden="true"></i>{{ t('ch_status') }}</h2></div>
+    <div class="donut">
+      {{ donut(o.charts.status, scol, t('total')) }}
+      <ul class="legend">{% for k, n in o.charts.status %}<li><i class="sw" style="background: {{ scol[k] }}"></i>{{ t('s_' ~ k) }}<b>{{ n }}</b></li>{% endfor %}</ul>
+    </div>
+  </section>
+  <section class="card">
+    <div class="card__h"><h2><i class="ti ti-chart-bar" aria-hidden="true"></i>{{ t('ch_brand') }}</h2></div>
+    {{ bars(o.charts.by_brand[:8]) }}
+  </section>
+  <section class="card">
+    <div class="card__h"><h2><i class="ti ti-world" aria-hidden="true"></i>{{ t('ch_tld') }}</h2></div>
+    {{ bars(o.charts.by_tld, 'bars--warn') }}
+    <div class="card__h" style="border-top:1px solid var(--line)"><h2><i class="ti ti-radar" aria-hidden="true"></i>{{ t('ch_source') }}</h2></div>
+    {{ bars(o.charts.by_source[:5], 'bars--blue') }}
+  </section>
+</div>
+
+<section class="card" style="margin-bottom:14px">
+  <div class="card__h"><h2><i class="ti ti-building-store" aria-hidden="true"></i>{{ t('monitored') }}</h2><a class="btn btn--ghost btn--sm" href="/domains">{{ t('view_all') }}</a></div>
+  <div class="brands">
+    {% for c in o.cards %}
+    <a class="bcard" href="/domains?brand={{ c.slug }}">
+      <div class="bcard__t">{{ c.brand }}<i class="ti ti-arrow-right" aria-hidden="true"></i></div>
+      <div class="bcard__d">{{ c.official }}</div>
+      <div class="seg" aria-hidden="true">{% for s in c.sites %}<span class="s-{{ s.status }}"></span>{% endfor %}</div>
+      <div class="bcard__n"><b>{{ c.sites|length }}</b> {{ t('sites_found') }}{% if c.reported %} · <span class="r">{{ c.reported }} {{ t('s_reported')|lower }}</span>{% endif %}</div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="card">
+  <div class="card__h"><h2><i class="ti ti-bell-ringing" aria-hidden="true"></i>{{ t('latest') }}</h2><a class="btn btn--ghost btn--sm" href="/domains">{{ t('view_all') }}</a></div>
+  <div class="table-scroll">
+    <table class="table">
+      <thead><tr><th>{{ t('th_domain') }}</th><th>{{ t('d_target') }}</th><th>{{ t('th_similarity') }}</th><th>{{ t('th_status') }}</th><th>{{ t('th_first') }}</th></tr></thead>
+      <tbody>
+      {% for s in (o.all_sites|sort(attribute='first_seen', reverse=True))[:6] %}
+        <tr><td class="mono nowrap">{{ s.domain }}</td><td class="nowrap">{{ s.target }}</td>
+          <td><span class="sim"><span class="simbar {{ 'simbar--low' if s.similarity < 80 }}"><span style="width: {{ s.similarity }}%"></span></span><b>{{ s.similarity }}%</b></span></td>
+          <td><span class="st st--{{ s.status }}">{{ s.status_en if lang == 'en' else s.status_ur }}</span></td><td class="mono small dim nowrap">{{ s.first_seen }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,10 +1,15 @@
-"""FastAPI app: /health and /api/check. Run: uvicorn backend.main:app --reload"""
+"""FastAPI app: JSON API + web pages. Run: uvicorn backend.main:app --reload"""
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from backend import config
 from backend.orchestrator import check_url
+from backend.web import router as web_router
 
-app = FastAPI(title="TrustMirror", version="0.1.0")
+app = FastAPI(title="TrustMirror", version="0.2.0")
+app.mount("/static", StaticFiles(directory=str(config.FRONTEND_DIR / "static")), name="static")
+app.include_router(web_router)
 
 
 class CheckRequest(BaseModel):
@@ -14,7 +19,7 @@ class CheckRequest(BaseModel):
 
 @app.get("/health")
 def health():
-    """Liveness check used before demos (Render sleeps)."""
+    """Liveness check used before demos."""
     return {"status": "ok"}
 
 

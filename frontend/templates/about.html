@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ t('about_title') }}{% endblock %}
+{% block content %}
+<div class="ph"><div><h1 class="h1">{{ t('about_title') }}</h1><p class="lead">{{ t('hero_kicker') }}</p></div></div>
+<div class="prose card form">
+  {% if lang == 'en' %}
+  <h2 >The problem</h2>
+  <p>Online shopping in Pakistan happens mostly on phones, often through Instagram and Facebook ads. Some shops copy the names of well-known brands; others use no brand but take advance payment and send poor goods or nothing. Buyers have no simple way to judge a shop before they pay.</p>
+  <h2 >How TrustMirror works</h2>
+  <p>Five AI agents work in order: the <b>Discovery Agent</b> finds websites that copy 10 Pakistani clothing brands; the <b>Domain Agent</b> checks domain age and hidden owners; the <b>Content Agent</b> reads the page (contact details, payment options, prices, return policy, reviews, social links) with rules and the Gemini language model; the <b>Similarity Agent</b> compares the shop with the brand's official website (name, look, page structure, text) and gives an impersonation score from our own algorithm; the <b>Risk Judge</b> calculates the score with a transparent formula; the <b>Explainer</b> writes the reasons in English and Roman Urdu.</p>
+  {% else %}
+  <h2 >Masla</h2>
+  <p>Pakistan mein online shopping zyada tar phone par hoti hai, aksar Instagram aur Facebook ads ke zariye. Kuch shops mashhoor brands ka naam copy karti hain; kuch bina brand ke advance payment le kar ghatiya maal bhejti hain ya kuch nahi bhejti. Khareedar ke paas payment se pehle shop parakhne ka koi aasaan tareeqa nahi.</p>
+  <h2 >TrustMirror kaise kaam karta hai</h2>
+  <p>Chaar AI agents baari baari kaam karte hain: <b>Discovery Agent</b> 10 Pakistani brands ki nakal karne wali sites dhoondta hai; <b>Domain Agent</b> domain ki umar aur chhupa hua malik dekhta hai; <b>Content Agent</b> page parhta hai (rabta, payment, qeematein, return policy, reviews, social links); <b>Risk Judge</b> saaf formula se score banata hai; <b>Explainer</b> English aur Roman Urdu mein wajah likhta hai.</p>
+  {% endif %}
+  <h2 >{{ t('checks_title') }}</h2>
+  <div class="table-scroll" style="border:1px solid var(--line);border-radius:10px"><table class="table">
+    <thead><tr><th>{{ t('th_check') }}</th><th>{{ t('th_found') }}</th><th class="num">{{ t('th_weight') }}</th></tr></thead>
+    <tbody>{% for c in checks %}<tr><td>{{ t('c_' ~ c) }}</td><td class="muted">{{ t('d_' ~ c) }}</td><td class="num">{{ weights[c] }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="formula">Risk = 100 × Σ(w·s) ÷ Σw</p>
+  <p class="muted small">{{ t('formula_note') }} Low 0–29 · Medium 30–59 · High 60–100.</p>
+  {% if lang == 'en' %}
+  <h2 >Limitations</h2>
+  <ul><li>Social media pages are not scraped (Meta policy); only websites are checked.</li><li>Some .pk domains hide registration data, so domain age can be Unknown.</li><li>The labelled dataset is small and collected by hand.</li><li>The system cannot inspect the real goods.</li></ul>
+  <h2 >Safeguards</h2>
+  <ul><li>Risk wording only, with evidence for every reason.</li><li>Official brand sites are never rated Medium or High.</li><li>A disclaimer on every result, and a review request for shop owners.</li><li>A human makes the final decision; nothing is reported automatically.</li></ul>
+  {% else %}
+  <h2 >Hudood</h2>
+  <ul><li>Social media pages scrape nahi kiye jate (Meta policy); sirf websites check hoti hain.</li><li>Kuch .pk domains registration data chhupate hain, is liye domain ki umar Unknown ho sakti hai.</li><li>Labelled data chhota hai aur haath se jama kiya gaya hai.</li><li>System asal maal check nahi kar sakta.</li></ul>
+  <h2 >Hifazati iqdamat</h2>
+  <ul><li>Sirf risk ke alfaaz, har wajah ke saath saboot.</li><li>Official brand sites kabhi Medium ya High nahi hoti.</li><li>Har result par disclaimer, aur shop malik ke liye review ki darkhwast.</li><li>Aakhri faisla insaan karta hai; kuch bhi khud report nahi hota.</li></ul>
+  {% endif %}
+</div>
+{% endblock %}

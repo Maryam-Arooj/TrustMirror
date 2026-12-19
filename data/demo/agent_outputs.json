@@ -1,0 +1,351 @@
+{
+  "_note": "Demo data (D-35): what the Domain and Content agents WILL return once connected (P02-P04). IP addresses use the documentation ranges 192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24. The score is still computed by the real backend/scoring/rules.py.",
+  "pksapphire.online": {
+    "reachable": true,
+    "is_shop": true,
+    "claimed_brand": "Sapphire",
+    "signals": {
+      "domain_age": 0.5,
+      "owner": 1,
+      "brand": 1,
+      "contact": 1,
+      "payment": "unknown",
+      "price": 1,
+      "return_policy": "unknown",
+      "reviews": "unknown",
+      "social": 1
+    },
+    "evidence": {
+      "domain_age": "Registered 30 Apr 2026 (~7 months, WHOIS)",
+      "owner": "Hidden (privacy service)",
+      "brand": "Calls itself 'Sapphire Official'",
+      "contact": "Only a Gmail address, no phone or address",
+      "payment": "Could not read",
+      "price": "Flat 50% OFF",
+      "return_policy": "Could not read",
+      "reviews": "Could not read",
+      "social": "Social links are empty (#)"
+    },
+    "intel": {
+      "whois": {
+        "registrar": "NameSilo, LLC",
+        "created": "2026-04-30",
+        "expires": "2027-04-30",
+        "privacy": true,
+        "country": "Hidden",
+        "source": "WHOIS"
+      },
+      "ssl": {
+        "issuer": "Let's Encrypt (R11)",
+        "valid_from": "2026-11-02",
+        "valid_to": "2027-01-31",
+        "days_left": 49,
+        "valid": true
+      },
+      "dns": {
+        "A": [
+          "198.51.100.24"
+        ],
+        "NS": [
+          "ns1.dnsowl.com",
+          "ns2.dnsowl.com"
+        ],
+        "MX": []
+      },
+      "server": {
+        "ip": "198.51.100.24",
+        "country": "United States",
+        "isp": "Shopify, Inc.",
+        "asn": "AS13335"
+      },
+      "http": {
+        "status": 200,
+        "final_url": "https://pksapphire.online/",
+        "redirects": [
+          "http://pksapphire.online → https://pksapphire.online/"
+        ]
+      },
+      "content": {
+        "title": "Sapphire Official | Eid Collection | Flat 50% OFF",
+        "detected_brand": "Sapphire",
+        "category": "Clothing shop",
+        "payment": [
+          "Bank transfer",
+          "Card"
+        ],
+        "contacts": [
+          "Gmail address"
+        ],
+        "claims": [
+          "'Sapphire Official'",
+          "'Since 2014' on About page"
+        ]
+      }
+    }
+  },
+  "glowlawn-sale.shop": {
+    "reachable": true,
+    "is_shop": true,
+    "claimed_brand": null,
+    "signals": {
+      "domain_age": 1,
+      "owner": 1,
+      "brand": "na",
+      "contact": 1,
+      "payment": 1,
+      "price": 1,
+      "return_policy": 1,
+      "reviews": 1,
+      "social": 1
+    },
+    "evidence": {
+      "domain_age": "Registered 2 months ago (WHOIS)",
+      "owner": "Hidden (privacy service)",
+      "brand": "No brand claimed",
+      "contact": "WhatsApp number only",
+      "payment": "Advance only via JazzCash/EasyPaisa, no COD",
+      "price": "70% off on all items",
+      "return_policy": "Not found",
+      "reviews": "Identical 5-star reviews by 'Sarah M.'",
+      "social": "Social links are empty"
+    },
+    "intel": {
+      "whois": {
+        "registrar": "Hostinger Operations, UAB",
+        "created": "2026-10-04",
+        "expires": "2027-10-04",
+        "privacy": true,
+        "country": "Hidden",
+        "source": "WHOIS"
+      },
+      "ssl": {
+        "issuer": "Let's Encrypt (R10)",
+        "valid_from": "2026-10-05",
+        "valid_to": "2027-01-03",
+        "days_left": 21,
+        "valid": true
+      },
+      "dns": {
+        "A": [
+          "203.0.113.71"
+        ],
+        "NS": [
+          "ns1.dns-parking.com",
+          "ns2.dns-parking.com"
+        ],
+        "MX": []
+      },
+      "server": {
+        "ip": "203.0.113.71",
+        "country": "Lithuania",
+        "isp": "Hostinger International",
+        "asn": "AS47583"
+      },
+      "http": {
+        "status": 200,
+        "final_url": "https://glowlawn-sale.shop/",
+        "redirects": []
+      },
+      "content": {
+        "title": "GlowLawn | 70% OFF Lawn Sale | Limited Stock",
+        "detected_brand": null,
+        "category": "Clothing shop",
+        "payment": [
+          "JazzCash (advance)",
+          "EasyPaisa (advance)"
+        ],
+        "contacts": [
+          "WhatsApp number"
+        ],
+        "claims": [
+          "'Only 3 left!' countdown"
+        ]
+      }
+    }
+  },
+  "daraz.pk": {
+    "reachable": true,
+    "is_shop": true,
+    "claimed_brand": null,
+    "signals": {
+      "domain_age": 0,
+      "owner": 0,
+      "brand": "na",
+      "contact": 0,
+      "payment": 0,
+      "price": 1,
+      "return_policy": 0,
+      "reviews": 0,
+      "social": 0
+    },
+    "evidence": {
+      "domain_age": "Over 10 years old",
+      "owner": "Visible",
+      "brand": "No brand claimed",
+      "contact": "Phone, email and address",
+      "payment": "Cash on delivery available",
+      "price": "Max discount 55% (sale)",
+      "return_policy": "Found",
+      "reviews": "Normal mix",
+      "social": "Own official accounts"
+    },
+    "intel": {
+      "whois": {
+        "registrar": "PKNIC",
+        "created": "2012-06-11",
+        "expires": "2027-06-11",
+        "privacy": false,
+        "country": "Pakistan",
+        "source": "PKNIC WHOIS"
+      },
+      "ssl": {
+        "issuer": "DigiCert Global G2",
+        "valid_from": "2026-03-01",
+        "valid_to": "2027-03-01",
+        "days_left": 78,
+        "valid": true
+      },
+      "dns": {
+        "A": [
+          "192.0.2.41",
+          "192.0.2.42"
+        ],
+        "NS": [
+          "ns1.alidns.com",
+          "ns2.alidns.com"
+        ],
+        "MX": [
+          "mx.daraz.pk"
+        ]
+      },
+      "server": {
+        "ip": "192.0.2.41",
+        "country": "Singapore",
+        "isp": "Alibaba Cloud",
+        "asn": "AS45102"
+      },
+      "http": {
+        "status": 200,
+        "final_url": "https://www.daraz.pk/",
+        "redirects": [
+          "https://daraz.pk → https://www.daraz.pk/"
+        ]
+      },
+      "content": {
+        "title": "Online Shopping in Pakistan",
+        "detected_brand": null,
+        "category": "Marketplace",
+        "payment": [
+          "Cash on delivery",
+          "Card",
+          "Wallets"
+        ],
+        "contacts": [
+          "Phone",
+          "Email",
+          "Address"
+        ],
+        "claims": []
+      }
+    }
+  },
+  "newstylehub.pk": {
+    "reachable": true,
+    "is_shop": true,
+    "claimed_brand": null,
+    "signals": {
+      "domain_age": 0.5,
+      "owner": 1,
+      "contact": 0.5
+    },
+    "evidence": {
+      "domain_age": "Registered 8 months ago (WHOIS)",
+      "owner": "Hidden",
+      "contact": "Phone only, no address"
+    },
+    "intel": {
+      "whois": {
+        "registrar": "PKNIC",
+        "created": "2026-04-02",
+        "expires": "2027-04-02",
+        "privacy": true,
+        "country": "Hidden",
+        "source": "PKNIC WHOIS"
+      },
+      "http": {
+        "status": 200,
+        "final_url": "https://newstylehub.pk/",
+        "redirects": []
+      },
+      "content": {
+        "title": "New Style Hub",
+        "detected_brand": null,
+        "category": "Clothing shop (page mostly images)",
+        "payment": [],
+        "contacts": [
+          "Phone"
+        ],
+        "claims": []
+      }
+    }
+  },
+  "wikipedia.org": {
+    "reachable": true,
+    "is_shop": false,
+    "claimed_brand": null,
+    "signals": {},
+    "evidence": {},
+    "intel": {
+      "whois": {
+        "registrar": "MarkMonitor Inc.",
+        "created": "2001-01-13",
+        "expires": "2027-01-13",
+        "privacy": false,
+        "country": "United States",
+        "source": "RDAP"
+      },
+      "http": {
+        "status": 200,
+        "final_url": "https://www.wikipedia.org/",
+        "redirects": []
+      },
+      "content": {
+        "title": "Wikipedia",
+        "detected_brand": null,
+        "category": "Encyclopedia (no products, prices or cart)",
+        "payment": [],
+        "contacts": [],
+        "claims": []
+      }
+    }
+  },
+  "slowshop.pk": {
+    "reachable": false,
+    "is_shop": null,
+    "claimed_brand": null,
+    "signals": {
+      "domain_age": 1,
+      "owner": 1
+    },
+    "evidence": {
+      "domain_age": "Registered 3 weeks ago (WHOIS)",
+      "owner": "Hidden"
+    },
+    "intel": {
+      "whois": {
+        "registrar": "PKNIC",
+        "created": "2026-11-21",
+        "expires": "2027-11-21",
+        "privacy": true,
+        "country": "Hidden",
+        "source": "PKNIC WHOIS"
+      },
+      "http": {
+        "status": null,
+        "final_url": null,
+        "redirects": [],
+        "error": "Timed out after 15 s"
+      }
+    }
+  }
+}

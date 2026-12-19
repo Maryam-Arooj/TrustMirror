@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ t('review_done_t') }}{% endblock %}
+{% block content %}
+<div class="narrow" style="padding-top:30px">
+  <div class="banner banner--low"><i class="ti ti-circle-check" aria-hidden="true"></i><div><h1 style="margin:0;font:600 16px var(--sans)">{{ t('review_done_t') }}</h1><p>{{ t('review_done_d') }}</p></div></div>
+  <a class="btn btn--primary" href="/">{{ t('back_home') }}</a>
+</div>
+{% endblock %}

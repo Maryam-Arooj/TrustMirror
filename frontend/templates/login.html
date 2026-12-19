@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ t('login_title') }}{% endblock %}
+{% block content %}
+<div class="narrow" style="padding-top:20px">
+  <form class="card form" method="post" action="/login">
+    <span class="kpi__i" style="position:static;width:46px;height:46px;font-size:24px"><i class="ti ti-shield-lock" aria-hidden="true"></i></span>
+    <h1 class="h1" style="margin-top:14px">{{ t('login_title') }}</h1>
+    <p class="lead" style="margin-bottom:14px">{{ t('login_next') }}</p>
+    <p class="note note--demo"><i class="ti ti-flask" aria-hidden="true"></i>{{ t('login_sub') }}</p>
+    <input type="hidden" name="next" value="{{ next }}">
+    <label class="label" for="email">{{ t('f_email') }}</label>
+    <input class="input" id="email" name="email" type="email" autocomplete="username" placeholder="team@brand.pk">
+    <label class="label" for="password">{{ t('password') }}</label>
+    <input class="input" id="password" name="password" type="password" autocomplete="current-password">
+    <button class="btn btn--primary btn--big" type="submit"><i class="ti ti-login" aria-hidden="true"></i>{{ t('login') }}</button>
+  </form>
+</div>
+{% endblock %}

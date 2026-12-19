@@ -20,14 +20,17 @@ TEMPLATES = {
 
 
 def explain(result: dict, brand: str | None = None) -> dict:
-    """Return reasons_en / reasons_ur for every check with signal > 0, highest points first."""
+    """Return reasons (structured) plus reasons_en / reasons_ur for every check with points > 0."""
     rows = [r for r in result.get("breakdown", []) if r.get("points")]
     rows.sort(key=lambda r: r["points"], reverse=True)
-    en, ur = [], []
+    reasons = []
     for r in rows:
         t_en, t_ur = TEMPLATES[r["check"]]
         name = brand or "a brand"
-        ev = f" ({r['value_found']})" if r.get("value_found") else ""
-        en.append(t_en.format(brand=name) + ev)
-        ur.append(t_ur.format(brand=name) + ev)
-    return {"reasons_en": en, "reasons_ur": ur}
+        reasons.append({"check": r["check"], "en": t_en.format(brand=name), "ur": t_ur.format(brand=name),
+                        "evidence": r.get("value_found", ""), "points": r["points"], "weight": r["weight"]})
+    return {
+        "reasons": reasons,
+        "reasons_en": [x["en"] + (f" ({x['evidence']})" if x["evidence"] else "") for x in reasons],
+        "reasons_ur": [x["ur"] + (f" ({x['evidence']})" if x["evidence"] else "") for x in reasons],
+    }

@@ -1,0 +1,156 @@
+{
+  "_note": "Demo data (D-39): visual, structure and content similarity values that the Similarity Agent WILL compute once pages and screenshots are captured (P02/P04). URL similarity and the combined Impersonation score are computed by the real code in backend/similarity.py.",
+  "pairs": [
+    {
+      "candidate": "pksapphire.online",
+      "official": "sapphireonline.pk",
+      "brand": "Sapphire",
+      "visual": 0.86,
+      "structure": 0.81,
+      "content": 0.78,
+      "html": {
+        "shared": 412,
+        "total": 509
+      },
+      "terms": [
+        "Eid collection",
+        "3-piece",
+        "unstitched",
+        "lawn",
+        "Sapphire",
+        "new arrivals"
+      ],
+      "logo": "Same logo image",
+      "layout": "Same header, hero banner and product grid",
+      "colors": {
+        "official": [
+          "#1C1C1C",
+          "#C9A46A"
+        ],
+        "candidate": [
+          "#1E1E1E",
+          "#D4AF6A"
+        ]
+      }
+    },
+    {
+      "candidate": "khaadisales.myshopify.com",
+      "official": "khaadi.com",
+      "brand": "Khaadi",
+      "visual": 0.79,
+      "structure": 0.58,
+      "content": 0.71,
+      "html": {
+        "shared": 233,
+        "total": 402
+      },
+      "terms": [
+        "khaddar",
+        "kurta",
+        "sale",
+        "Khaadi",
+        "winter collection"
+      ],
+      "logo": "Similar logo, slightly different colour",
+      "layout": "Shopify theme, product photos copied",
+      "colors": {
+        "official": [
+          "#2B2B2B",
+          "#E2572B"
+        ],
+        "candidate": [
+          "#303030",
+          "#E85A2C"
+        ]
+      }
+    },
+    {
+      "candidate": "junaidjamsheddirect.shop",
+      "official": "junaidjamshed.com",
+      "brand": "J. Junaid Jamshed",
+      "visual": 0.83,
+      "structure": 0.74,
+      "content": 0.69,
+      "html": {
+        "shared": 351,
+        "total": 474
+      },
+      "terms": [
+        "kurta",
+        "fragrance",
+        "J.",
+        "men",
+        "Eid"
+      ],
+      "logo": "Same logo image",
+      "layout": "Same menu order and product cards",
+      "colors": {
+        "official": [
+          "#111111",
+          "#B8860B"
+        ],
+        "candidate": [
+          "#141414",
+          "#BF8E1A"
+        ]
+      }
+    },
+    {
+      "candidate": "nishatclothing.shop",
+      "official": "nishatlinen.com",
+      "brand": "Nishat Linen",
+      "visual": 0.88,
+      "structure": 0.84,
+      "content": 0.82,
+      "html": {
+        "shared": 455,
+        "total": 541
+      },
+      "terms": [
+        "Official Clothing Brand Online in Pakistan",
+        "unstitched",
+        "home",
+        "lawn"
+      ],
+      "logo": "Same logo image",
+      "layout": "Exact copy of the official store layout",
+      "colors": {
+        "official": [
+          "#202020",
+          "#8C1D40"
+        ],
+        "candidate": [
+          "#222222",
+          "#8E1F42"
+        ]
+      }
+    },
+    {
+      "candidate": "daraz.pk",
+      "official": "khaadi.com",
+      "brand": "Khaadi",
+      "visual": 0.21,
+      "structure": 0.18,
+      "content": 0.24,
+      "html": {
+        "shared": 61,
+        "total": 338
+      },
+      "terms": [
+        "sale"
+      ],
+      "logo": "Different logo",
+      "layout": "Marketplace layout, not a brand store",
+      "colors": {
+        "official": [
+          "#2B2B2B",
+          "#E2572B"
+        ],
+        "candidate": [
+          "#F57224",
+          "#FFFFFF"
+        ]
+      }
+    }
+  ]
+}

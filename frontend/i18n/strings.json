@@ -1,0 +1,1742 @@
+{
+ "nav_home": [
+  "Home",
+  "Home"
+ ],
+ "nav_how": [
+  "How it works",
+  "Kaise kaam karta hai"
+ ],
+ "nav_about": [
+  "About",
+  "Hamare baare mein"
+ ],
+ "nav_brands": [
+  "Brand dashboard",
+  "Brand dashboard"
+ ],
+ "menu": [
+  "Menu",
+  "Menu"
+ ],
+ "hero_1": [
+  "Check the shop",
+  "Payment se pehle,"
+ ],
+ "hero_2": [
+  "before you pay.",
+  "shop check karein."
+ ],
+ "hero_sub": [
+  "Paste a shop link. Five AI agents check the domain, read the website and give a 0–100 risk score with the evidence behind it, in English or Roman Urdu.",
+  "Shop ka link paste karein. Paanch AI agents domain check karte hain, website parhte hain aur 0–100 risk score saboot ke saath dete hain, English ya Roman Urdu mein."
+ ],
+ "link_label": [
+  "Shop link",
+  "Shop ka link"
+ ],
+ "placeholder": [
+  "e.g. pksapphire.online",
+  "Maslan pksapphire.online"
+ ],
+ "paste": [
+  "Paste",
+  "Paste"
+ ],
+ "check": [
+  "Check",
+  "Check karein"
+ ],
+ "try_demo": [
+  "Try a demo link",
+  "Demo link aazmayein"
+ ],
+ "shared_banner": [
+  "Link received from your share menu. Press Check.",
+  "Share se link aa gaya. Check dabayein."
+ ],
+ "sample": [
+  "Sample result",
+  "Misaal"
+ ],
+ "stat_checks": [
+  "risk checks",
+  "risk checks"
+ ],
+ "stat_brands": [
+  "brands watched",
+  "brands ki nigrani"
+ ],
+ "stat_free": [
+  "no login",
+  "login nahi"
+ ],
+ "how_title": [
+  "How it works",
+  "Yeh kaise kaam karta hai"
+ ],
+ "how_sub": [
+  "Five AI agents work one after another. Every score comes with its evidence.",
+  "Paanch AI agents baari baari kaam karte hain. Har score ke saath saboot hota hai."
+ ],
+ "step1_t": [
+  "Discovery",
+  "Talaash"
+ ],
+ "step1_d": [
+  "Finds websites that copy 10 Pakistani brands, every night.",
+  "Har raat 10 Pakistani brands ki nakal karne wali sites dhoondta hai."
+ ],
+ "step2_t": [
+  "Domain check",
+  "Domain check"
+ ],
+ "step2_d": [
+  "How old is the domain? Is the owner hidden?",
+  "Domain kitna purana hai? Malik chhupa hua hai?"
+ ],
+ "step3_t": [
+  "Website reading",
+  "Website parhna"
+ ],
+ "step3_d": [
+  "Contact, payment, prices, return policy, reviews and social links.",
+  "Rabta, payment, qeematein, return policy, reviews aur social links."
+ ],
+ "step4_t": [
+  "Score + reasons",
+  "Score + wajah"
+ ],
+ "step4_d": [
+  "A clear formula gives 0–100, explained in simple words.",
+  "Saaf formula 0–100 deta hai, aasaan alfaaz mein."
+ ],
+ "checks_title": [
+  "What we check",
+  "Hum kya check karte hain"
+ ],
+ "c_domain_age": [
+  "Domain age",
+  "Domain ki umar"
+ ],
+ "c_owner": [
+  "Owner hidden",
+  "Malik chhupa hua"
+ ],
+ "c_brand": [
+  "Brand name",
+  "Brand ka naam"
+ ],
+ "c_contact": [
+  "Contact details",
+  "Rabta ki maloomat"
+ ],
+ "c_payment": [
+  "Payment (COD?)",
+  "Payment (COD?)"
+ ],
+ "c_price": [
+  "Price and discounts",
+  "Qeemat aur discount"
+ ],
+ "c_return_policy": [
+  "Return policy",
+  "Return policy"
+ ],
+ "c_reviews": [
+  "Reviews",
+  "Reviews"
+ ],
+ "c_social": [
+  "Social links",
+  "Social links"
+ ],
+ "d_domain_age": [
+  "New domains are riskier.",
+  "Naya domain zyada risky."
+ ],
+ "d_owner": [
+  "Hidden owner details.",
+  "Malik ki maloomat chhupi."
+ ],
+ "d_brand": [
+  "Uses a brand name on an unofficial site.",
+  "Ghair official site par brand ka naam."
+ ],
+ "d_contact": [
+  "Only WhatsApp or Gmail, no address.",
+  "Sirf WhatsApp ya Gmail, pata nahi."
+ ],
+ "d_payment": [
+  "Advance only, no cash on delivery.",
+  "Sirf advance, COD nahi."
+ ],
+ "d_price": [
+  "50% off or more on everything.",
+  "Har cheez par 50% ya zyada off."
+ ],
+ "d_return_policy": [
+  "No return terms.",
+  "Return ki shart nahi."
+ ],
+ "d_reviews": [
+  "Copied or identical reviews.",
+  "Copy ya ek jaise reviews."
+ ],
+ "d_social": [
+  "Empty or borrowed social links.",
+  "Khali ya paraye social links."
+ ],
+ "trust_1": [
+  "Free, no login",
+  "Muft, login nahi"
+ ],
+ "trust_2": [
+  "Explains every score",
+  "Har score ki wajah"
+ ],
+ "trust_3": [
+  "Roman Urdu support",
+  "Roman Urdu mein"
+ ],
+ "trust_4": [
+  "Works on any phone",
+  "Har phone par"
+ ],
+ "checking_1": [
+  "Normalising link…",
+  "Link saaf ho raha hai…"
+ ],
+ "checking_2": [
+  "Domain Agent: WHOIS, age, owner…",
+  "Domain Agent: WHOIS, umar, malik…"
+ ],
+ "checking_3": [
+  "Content Agent: reading the website…",
+  "Content Agent: website parhi ja rahi hai…"
+ ],
+ "checking_4": [
+  "Risk Judge: calculating score…",
+  "Risk Judge: score ban raha hai…"
+ ],
+ "demo_badge": [
+  "Demo data",
+  "Demo data"
+ ],
+ "demo_note": [
+  "Agents are connected in January. This result uses demo agent data; the score is calculated by the real formula.",
+  "Agents January mein jurenge. Yeh demo data hai; score asli formula se nikla hai."
+ ],
+ "checked": [
+  "Checked",
+  "Check kiya"
+ ],
+ "risk_score": [
+  "Risk score",
+  "Risk score"
+ ],
+ "lvl_Low": [
+  "Low risk",
+  "Kam risk"
+ ],
+ "lvl_Medium": [
+  "Medium risk",
+  "Darmiyana risk"
+ ],
+ "lvl_High": [
+  "High risk",
+  "Zyada risk"
+ ],
+ "sum_Low": [
+  "Few warning signs found.",
+  "Kam khatre ke nishan mile."
+ ],
+ "sum_Medium": [
+  "Some warning signs. Be careful.",
+  "Kuch khatre ke nishan. Ehtiyat karein."
+ ],
+ "sum_High": [
+  "Many warning signs. Do not pay in advance.",
+  "Bohat khatre ke nishan. Advance payment na karein."
+ ],
+ "not_official_t": [
+  "Not the official site",
+  "Yeh official site nahi"
+ ],
+ "not_official_d": [
+  "This site uses the name of {brand}, but {brand}'s official site is",
+  "Yeh site {brand} ka naam use karti hai, lekin {brand} ki official site hai"
+ ],
+ "open_official": [
+  "Open official site",
+  "Official site kholein"
+ ],
+ "why": [
+  "Why this score",
+  "Yeh score kyun"
+ ],
+ "evidence": [
+  "Evidence",
+  "Saboot"
+ ],
+ "breakdown": [
+  "Score breakdown",
+  "Score ka hisaab"
+ ],
+ "th_check": [
+  "Check",
+  "Check"
+ ],
+ "th_found": [
+  "Found",
+  "Kya mila"
+ ],
+ "th_signal": [
+  "Signal",
+  "Signal"
+ ],
+ "th_weight": [
+  "Weight",
+  "Wazan"
+ ],
+ "th_points": [
+  "Points",
+  "Points"
+ ],
+ "unknown": [
+  "Unknown",
+  "Pata nahi"
+ ],
+ "na": [
+  "N/A",
+  "Lagu nahi"
+ ],
+ "formula_note": [
+  "Unknown and N/A checks are left out and never count as risky.",
+  "Unknown aur N/A checks shamil nahi hote aur kabhi risky nahi gine jate."
+ ],
+ "st_official_t": [
+  "Verified official site of {brand}",
+  "{brand} ki tasdeeq shuda official site"
+ ],
+ "st_official_d": [
+  "This domain is in our verified list of official brand sites.",
+  "Yeh domain official brand sites ki tasdeeq shuda list mein hai."
+ ],
+ "st_not_a_shop_t": [
+  "This does not look like an online shop",
+  "Yeh online shop nahi lagti"
+ ],
+ "st_not_a_shop_d": [
+  "We found no products, prices or cart on this page, so no risk score is given.",
+  "Is page par products, qeematein ya cart nahi mile, is liye score nahi diya."
+ ],
+ "st_not_enough_data_t": [
+  "Not enough data to judge",
+  "Faisle ke liye maloomat kafi nahi"
+ ],
+ "st_not_enough_data_d": [
+  "At least 4 checks are needed for a score. These checks did work:",
+  "Score ke liye kam az kam 4 checks chahiye. Yeh checks hue:"
+ ],
+ "st_unreachable_t": [
+  "The site did not open",
+  "Site nahi khuli"
+ ],
+ "st_unreachable_d": [
+  "The website did not respond. Domain checks only:",
+  "Website ne jawab nahi diya. Sirf domain checks:"
+ ],
+ "st_invalid_url_t": [
+  "This link is not valid",
+  "Link sahi nahi hai"
+ ],
+ "st_invalid_url_d": [
+  "Check the spelling and try again, e.g. pksapphire.online",
+  "Spelling check kar ke dobara koshish karein, maslan pksapphire.online"
+ ],
+ "try_again": [
+  "Try again",
+  "Dobara koshish karein"
+ ],
+ "check_another": [
+  "Check another link",
+  "Doosra link check karein"
+ ],
+ "share": [
+  "Share result",
+  "Result share karein"
+ ],
+ "copied": [
+  "Link copied",
+  "Link copy ho gaya"
+ ],
+ "owner_q": [
+  "Are you the shop owner? Request review",
+  "Kya aap shop ke malik hain? Review ki darkhwast"
+ ],
+ "disclaimer": [
+  "This is an automated risk estimate based on public signals, not a legal judgment. Verify before paying.",
+  "Yeh public signals par mabni automatic risk andaza hai, qanooni faisla nahi. Payment se pehle tasdeeq karein."
+ ],
+ "review_title": [
+  "Request a review",
+  "Review ki darkhwast"
+ ],
+ "review_sub": [
+  "If you own this shop and think the result is wrong, tell us. A person will review it.",
+  "Agar aap is shop ke malik hain aur result ghalat lagta hai to batayein. Ek insaan dekhega."
+ ],
+ "f_domain": [
+  "Shop domain",
+  "Shop ka domain"
+ ],
+ "f_name": [
+  "Your name",
+  "Aap ka naam"
+ ],
+ "f_email": [
+  "Email",
+  "Email"
+ ],
+ "f_message": [
+  "Message",
+  "Paigham"
+ ],
+ "submit": [
+  "Send request",
+  "Darkhwast bhejein"
+ ],
+ "review_done_t": [
+  "Request received",
+  "Darkhwast mil gayi"
+ ],
+ "review_done_d": [
+  "A person will review it. In the demo, requests are not stored.",
+  "Ek insaan dekhega. Demo mein darkhwast save nahi hoti."
+ ],
+ "back_home": [
+  "Back to home",
+  "Home par wapas"
+ ],
+ "login_title": [
+  "Brand team login",
+  "Brand team login"
+ ],
+ "login_sub": [
+  "Demo access: any email and password works.",
+  "Demo: koi bhi email aur password chalega."
+ ],
+ "password": [
+  "Password",
+  "Password"
+ ],
+ "login": [
+  "Log in",
+  "Log in"
+ ],
+ "logout": [
+  "Log out",
+  "Log out"
+ ],
+ "dash_kicker": [
+  "Brand team",
+  "Brand team"
+ ],
+ "dash_title": [
+  "Brand protection dashboard",
+  "Brand protection dashboard"
+ ],
+ "dash_sub": [
+  "Suspicious websites collected for 10 Pakistani clothing brands. The automatic nightly discovery scan starts in Phase 3.",
+  "10 Pakistani kapron ke brands ki shaq wali websites. Automatic raat wala scan Phase 3 se shuru hoga."
+ ],
+ "t_tracked": [
+  "Sites tracked",
+  "Sites zer-e-nigrani"
+ ],
+ "t_reported": [
+  "Reported high risk",
+  "High risk reports"
+ ],
+ "t_pending": [
+  "Waiting for check",
+  "Check ka intezar"
+ ],
+ "t_brands": [
+  "Brands watched",
+  "Brands"
+ ],
+ "official_site": [
+  "Official site",
+  "Official site"
+ ],
+ "sites_found": [
+  "suspicious sites",
+  "shaq wali sites"
+ ],
+ "view": [
+  "View",
+  "Dekhein"
+ ],
+ "other_brands": [
+  "Copies of other brands",
+  "Doosre brands ki nakal"
+ ],
+ "no_brand": [
+  "Shops with no brand name",
+  "Bina brand wali shops"
+ ],
+ "th_domain": [
+  "Domain",
+  "Domain"
+ ],
+ "th_source": [
+  "Reported by",
+  "Kis ne report kiya"
+ ],
+ "th_first": [
+  "Found on",
+  "Kab mila"
+ ],
+ "th_status": [
+  "Status",
+  "Status"
+ ],
+ "th_target": [
+  "Copies",
+  "Kis ki nakal"
+ ],
+ "no_sites": [
+  "No suspicious sites collected yet for this brand.",
+  "Is brand ki abhi koi shaq wali site jama nahi hui."
+ ],
+ "check_now": [
+  "Check",
+  "Check"
+ ],
+ "about_title": [
+  "About TrustMirror",
+  "TrustMirror ke baare mein"
+ ],
+ "footer_fyp": [
+  "Final Year Project, BS Computer Science, GCUF Sub Campus Samundri",
+  "Final Year Project, BS Computer Science, GCUF Sub Campus Samundri"
+ ],
+ "offline_t": [
+  "You are offline",
+  "Aap offline hain"
+ ],
+ "offline_d": [
+  "Connect to the internet to check a shop link.",
+  "Shop link check karne ke liye internet se judein."
+ ],
+ "install_hint": [
+  "Add TrustMirror to your home screen for one-tap checks.",
+  "Ek tap mein check ke liye TrustMirror ko home screen par lagayein."
+ ],
+ "install": [
+  "Add to home screen",
+  "Home screen par lagayein"
+ ],
+ "grp_buyer": [
+  "Buyers",
+  "Khareedar"
+ ],
+ "grp_brand": [
+  "Brand team",
+  "Brand team"
+ ],
+ "grp_more": [
+  "More",
+  "Mazeed"
+ ],
+ "nav_scan": [
+  "Scan a shop",
+  "Shop scan karein"
+ ],
+ "nav_history": [
+  "Scan history",
+  "Scan history"
+ ],
+ "nav_dashboard": [
+  "Dashboard",
+  "Dashboard"
+ ],
+ "nav_domains": [
+  "Impersonating domains",
+  "Nakli domains"
+ ],
+ "sys_demo": [
+  "Demo mode · agents in Jan",
+  "Demo mode · agents January mein"
+ ],
+ "sys_live": [
+  "All agents online",
+  "Saare agents online"
+ ],
+ "top_search": [
+  "Enter a shop link to scan, e.g. example.pk",
+  "Scan ke liye shop ka link, maslan example.pk"
+ ],
+ "scan_btn": [
+  "Scan",
+  "Scan"
+ ],
+ "user_brand": [
+  "Brand team",
+  "Brand team"
+ ],
+ "user_guest": [
+  "Guest buyer",
+  "Mehmaan khareedar"
+ ],
+ "user_demo": [
+  "Demo access",
+  "Demo access"
+ ],
+ "user_free": [
+  "Free · no login",
+  "Muft · login nahi"
+ ],
+ "hero_kicker": [
+  "AI multi-agent shop risk check · Pakistan",
+  "AI multi-agent shop risk check · Pakistan"
+ ],
+ "hero_title_a": [
+  "Check any online shop",
+  "Payment se pehle,"
+ ],
+ "hero_title_b": [
+  "before you pay.",
+  "shop check karein."
+ ],
+ "analyze": [
+  "Analyze shop",
+  "Shop check karein"
+ ],
+ "checking_5": [
+  "Explainer: writing reasons…",
+  "Explainer: wajah likhi ja rahi hai…"
+ ],
+ "stat_agents": [
+  "AI agents",
+  "AI agents"
+ ],
+ "stat_lang": [
+  "languages",
+  "zubaanein"
+ ],
+ "recent_scans": [
+  "Recent scans",
+  "Haal ke scans"
+ ],
+ "view_all": [
+  "View all",
+  "Sab dekhein"
+ ],
+ "no_scans": [
+  "No scans yet.",
+  "Abhi koi scan nahi."
+ ],
+ "weight": [
+  "weight",
+  "wazan"
+ ],
+ "report_title": [
+  "Security report",
+  "Security report"
+ ],
+ "back": [
+  "Back",
+  "Wapas"
+ ],
+ "scan_id": [
+  "Scan ID",
+  "Scan ID"
+ ],
+ "created": [
+  "Created",
+  "Waqt"
+ ],
+ "status": [
+  "Status",
+  "Status"
+ ],
+ "completed": [
+  "completed",
+  "mukammal"
+ ],
+ "export_pdf": [
+  "Export PDF",
+  "PDF banayein"
+ ],
+ "rescan": [
+  "Rescan",
+  "Dobara scan"
+ ],
+ "copies_name": [
+  "copies the name of {brand}",
+  "{brand} ka naam copy karti hai"
+ ],
+ "threat_level": [
+  "Threat level",
+  "Khatre ki satah"
+ ],
+ "checks_known": [
+  "checks known",
+  "checks maloom"
+ ],
+ "confidence": [
+  "confidence",
+  "aitmaad"
+ ],
+ "risk_indicators": [
+  "Risk indicators",
+  "Khatre ke nishan"
+ ],
+ "no_indicators": [
+  "No risk indicators found.",
+  "Koi khatre ka nishan nahi mila."
+ ],
+ "passed_checks": [
+  "Passed checks",
+  "Theek checks"
+ ],
+ "checks_that_worked": [
+  "Checks that worked",
+  "Jo checks hue"
+ ],
+ "none_worked": [
+  "No check could be completed.",
+  "Koi check mukammal nahi hua."
+ ],
+ "tab_overview": [
+  "Overview",
+  "Khulasa"
+ ],
+ "tab_domain": [
+  "Domain & WHOIS",
+  "Domain & WHOIS"
+ ],
+ "tab_ssl": [
+  "SSL certificate",
+  "SSL certificate"
+ ],
+ "tab_dns": [
+  "DNS & server",
+  "DNS & server"
+ ],
+ "tab_content": [
+  "Content analysis",
+  "Content analysis"
+ ],
+ "tab_shot": [
+  "Screenshot",
+  "Screenshot"
+ ],
+ "tab_calc": [
+  "Score breakdown",
+  "Score ka hisaab"
+ ],
+ "ov_age": [
+  "Domain registered",
+  "Domain register hua"
+ ],
+ "ov_owner": [
+  "Owner details",
+  "Malik ki maloomat"
+ ],
+ "ov_similarity": [
+  "Brand similarity",
+  "Brand se mushabahat"
+ ],
+ "ov_ssl": [
+  "SSL certificate",
+  "SSL certificate"
+ ],
+ "ov_hosting": [
+  "Hosting",
+  "Hosting"
+ ],
+ "ov_payment": [
+  "Payment options",
+  "Payment ke tareeqe"
+ ],
+ "not_checked": [
+  "Not checked yet",
+  "Abhi check nahi hua"
+ ],
+ "hidden": [
+  "Hidden",
+  "Chhupa hua"
+ ],
+ "visible": [
+  "Visible",
+  "Zahir"
+ ],
+ "days_left": [
+  "days left",
+  "din baqi"
+ ],
+ "lexical": [
+  "Lexical analysis",
+  "Naam ka tajziya"
+ ],
+ "lexical_note": [
+  "Name patterns help discovery; they do not change the score.",
+  "Naam ke patterns talaash mein madad karte hain; score nahi badalte."
+ ],
+ "k_domain": [
+  "Domain",
+  "Domain"
+ ],
+ "k_registrar": [
+  "Registrar",
+  "Registrar"
+ ],
+ "k_created": [
+  "Created",
+  "Bana"
+ ],
+ "k_expires": [
+  "Expires",
+  "Khatam"
+ ],
+ "k_owner": [
+  "Owner",
+  "Malik"
+ ],
+ "privacy_service": [
+  "privacy service",
+  "privacy service"
+ ],
+ "k_country": [
+  "Registrant country",
+  "Mulk"
+ ],
+ "k_source": [
+  "Source",
+  "Zariya"
+ ],
+ "not_checked_long": [
+  "Not checked yet. This check is connected in a later phase.",
+  "Abhi check nahi hua. Yeh check baad ke phase mein jurega."
+ ],
+ "k_name": [
+  "Name part",
+  "Naam"
+ ],
+ "k_tld": [
+  "Domain ending",
+  "Domain ka aakhir"
+ ],
+ "k_platform": [
+  "Platform",
+  "Platform"
+ ],
+ "own_domain": [
+  "Own domain",
+  "Apna domain"
+ ],
+ "k_closest": [
+  "Closest brand",
+  "Qareeb tareen brand"
+ ],
+ "k_valid": [
+  "Certificate",
+  "Certificate"
+ ],
+ "valid": [
+  "Valid",
+  "Durust"
+ ],
+ "invalid": [
+  "Invalid",
+  "Ghalat"
+ ],
+ "k_issuer": [
+  "Issuer",
+  "Jaari karne wala"
+ ],
+ "k_from": [
+  "Valid from",
+  "Shuru"
+ ],
+ "k_to": [
+  "Valid to",
+  "Khatam"
+ ],
+ "k_days": [
+  "Days left",
+  "Din baqi"
+ ],
+ "ssl_note": [
+  "A padlock only means the connection is encrypted. Risky shops often use free 90-day certificates too.",
+  "Taala sirf yeh batata hai ke connection encrypted hai. Risky shops bhi aksar muft 90 din ke certificate use karti hain."
+ ],
+ "records": [
+  "records",
+  "records"
+ ],
+ "none": [
+  "None",
+  "Koi nahi"
+ ],
+ "k_ip": [
+  "IP address",
+  "IP address"
+ ],
+ "k_isp": [
+  "Hosting provider",
+  "Hosting provider"
+ ],
+ "k_asn": [
+  "ASN",
+  "ASN"
+ ],
+ "k_location": [
+  "Server location",
+  "Server ki jagah"
+ ],
+ "k_http": [
+  "HTTP status",
+  "HTTP status"
+ ],
+ "k_redirects": [
+  "Redirects",
+  "Redirects"
+ ],
+ "k_title": [
+  "Page title",
+  "Page ka unwan"
+ ],
+ "k_detected_brand": [
+  "Brand claimed",
+  "Daawa kiya gaya brand"
+ ],
+ "k_category": [
+  "Category",
+  "Qisam"
+ ],
+ "k_contacts": [
+  "Contact details",
+  "Rabta"
+ ],
+ "k_claims": [
+  "Claims on the page",
+  "Page par daawe"
+ ],
+ "not_found": [
+  "Not found",
+  "Nahi mila"
+ ],
+ "content_note": [
+  "Read with rules and the Gemini language model; Gemini is used through its API only (not trained here).",
+  "Rules aur Gemini language model se parha gaya; Gemini sirf API se use hota hai."
+ ],
+ "shot_t": [
+  "Screenshot capture starts in Phase 2",
+  "Screenshot Phase 2 mein shuru hoga"
+ ],
+ "shot_d": [
+  "The safe-fetch module will save an HTML snapshot and screenshot of every checked site as evidence, because risky sites disappear.",
+  "Safe-fetch module har check ki gayi site ka snapshot aur screenshot saboot ke taur par save karega, kyunki risky sites ghayab ho jati hain."
+ ],
+ "no_score_state": [
+  "No score for this result state.",
+  "Is result par score nahi."
+ ],
+ "badge_official": [
+  "Verified official",
+  "Tasdeeq shuda official"
+ ],
+ "badge_not_a_shop": [
+  "Not a shop",
+  "Shop nahi"
+ ],
+ "badge_not_enough_data": [
+  "Not enough data",
+  "Maloomat kam"
+ ],
+ "badge_unreachable": [
+  "Site did not open",
+  "Site nahi khuli"
+ ],
+ "badge_invalid_url": [
+  "Link not valid",
+  "Link ghalat"
+ ],
+ "hist_title": [
+  "Scan history",
+  "Scan history"
+ ],
+ "hist_sub": [
+  "Every scan in this session, newest first. Saved in the database from Phase 2.",
+  "Is session ke saare scans, naye pehle. Phase 2 se database mein save honge."
+ ],
+ "th_scan": [
+  "Scan ID",
+  "Scan ID"
+ ],
+ "th_result": [
+  "Result",
+  "Natija"
+ ],
+ "th_score": [
+  "Score",
+  "Score"
+ ],
+ "th_time": [
+  "Time",
+  "Waqt"
+ ],
+ "open": [
+  "Open",
+  "Kholein"
+ ],
+ "k_sites": [
+  "Sites tracked",
+  "Sites zer-e-nigrani"
+ ],
+ "k_reported": [
+  "Reported high risk",
+  "High risk reports"
+ ],
+ "k_pending": [
+  "Waiting for check",
+  "Check ka intezar"
+ ],
+ "k_brands": [
+  "Brands protected",
+  "Brands"
+ ],
+ "k_sites_s": [
+  "from manual research",
+  "haath se tehqeeq"
+ ],
+ "k_reported_s": [
+  "by scan checkers and buyers",
+  "scan tools aur khareedaron se"
+ ],
+ "k_pending_s": [
+  "auto check from Phase 2",
+  "Phase 2 se auto check"
+ ],
+ "k_brands_s": [
+  "clothing brands",
+  "kapron ke brands"
+ ],
+ "ch_status": [
+  "Record status",
+  "Record status"
+ ],
+ "ch_brand": [
+  "Domains by brand",
+  "Brand ke hisaab se"
+ ],
+ "ch_tld": [
+  "Domain endings",
+  "Domain ke aakhir"
+ ],
+ "ch_source": [
+  "Reported by",
+  "Kis ne report kiya"
+ ],
+ "monitored": [
+  "Monitored brands",
+  "Nigrani wale brands"
+ ],
+ "latest": [
+  "Latest findings",
+  "Taaza nataij"
+ ],
+ "total": [
+  "total",
+  "kul"
+ ],
+ "s_reported": [
+  "Reported high risk",
+  "High risk report"
+ ],
+ "s_pending": [
+  "Waiting for check",
+  "Check ka intezar"
+ ],
+ "s_manual": [
+  "Manual check",
+  "Haath se check"
+ ],
+ "dom_title": [
+  "Impersonating domains",
+  "Nakli domains"
+ ],
+ "dom_sub": [
+  "Websites that copy a brand's name, or shops reported by buyers. Click a row for details.",
+  "Woh websites jo brand ka naam copy karti hain, ya jin ki khareedaron ne shikayat ki. Tafseel ke liye row dabayein."
+ ],
+ "search_domains": [
+  "Search domain…",
+  "Domain talaash karein…"
+ ],
+ "all_brands": [
+  "All brands",
+  "Saare brands"
+ ],
+ "all_status": [
+  "All statuses",
+  "Saare status"
+ ],
+ "all_sources": [
+  "All sources",
+  "Saare zariye"
+ ],
+ "th_similarity": [
+  "Similarity",
+  "Mushabahat"
+ ],
+ "shown": [
+  "shown",
+  "dikh rahe"
+ ],
+ "details": [
+  "Details",
+  "Tafseel"
+ ],
+ "scan_now": [
+  "Scan now",
+  "Abhi scan karein"
+ ],
+ "d_target": [
+  "Copies",
+  "Kis ki nakal"
+ ],
+ "d_found": [
+  "Found on",
+  "Kab mila"
+ ],
+ "d_source": [
+  "Detection source",
+  "Kahan se mila"
+ ],
+ "d_note": [
+  "Note",
+  "Note"
+ ],
+ "d_factors": [
+  "Name factors",
+  "Naam ke factors"
+ ],
+ "d_official": [
+  "Official site",
+  "Official site"
+ ],
+ "d_evidence": [
+  "Open evidence",
+  "Saboot kholein"
+ ],
+ "d_platform": [
+  "Platform",
+  "Platform"
+ ],
+ "no_match": [
+  "No domains match these filters.",
+  "In filters par koi domain nahi."
+ ],
+ "login_next": [
+  "Brand-team pages need the demo login.",
+  "Brand team ke pages ke liye demo login chahiye."
+ ],
+ "empty_link": [
+  "(empty link)",
+  "(khali link)"
+ ],
+ "nav_live": [
+  "Live monitor",
+  "Live monitor"
+ ],
+ "nav_map": [
+  "Threat map",
+  "Threat map"
+ ],
+ "live_title": [
+  "Live threat monitor",
+  "Live threat monitor"
+ ],
+ "live_badge": [
+  "Live",
+  "Live"
+ ],
+ "live_sim": [
+  "Simulated feed · demo",
+  "Simulated feed · demo"
+ ],
+ "live_sub": [
+  "What the five agents are doing right now: buyer checks, domain look-ups, website reading, look-alike comparison and verdicts.",
+  "Paanchon agents abhi kya kar rahe hain: khareedaron ke checks, domain look-up, website parhna, nakal ka muqabla aur faisle."
+ ],
+ "lv_checks": [
+  "Checks today",
+  "Aaj ke checks"
+ ],
+ "lv_checks_s": [
+  "buyers + nightly scan",
+  "khareedar + raat ka scan"
+ ],
+ "lv_high": [
+  "High risk found",
+  "High risk mile"
+ ],
+ "lv_high_s": [
+  "score 60 or more",
+  "score 60 ya zyada"
+ ],
+ "lv_watch": [
+  "On watch list",
+  "Nigrani list"
+ ],
+ "lv_watch_s": [
+  "collected domains",
+  "jama kiye domains"
+ ],
+ "lv_agents": [
+  "Agents online",
+  "Agents online"
+ ],
+ "lv_agents_s": [
+  "Discovery · Domain · Content · Judge",
+  "Discovery · Domain · Content · Judge"
+ ],
+ "lv_idle": [
+  "waiting…",
+  "intezar…"
+ ],
+ "lv_map": [
+  "Live activity map",
+  "Live activity naqsha"
+ ],
+ "lv_l_threat": [
+  "watch list",
+  "nigrani"
+ ],
+ "lv_l_buyer": [
+  "buyer check",
+  "khareedar"
+ ],
+ "lv_l_server": [
+  "server found",
+  "server mila"
+ ],
+ "lv_feed": [
+  "Agent activity",
+  "Agents ki activity"
+ ],
+ "lv_pause": [
+  "Pause",
+  "Rokein"
+ ],
+ "lv_resume": [
+  "Resume",
+  "Jari karein"
+ ],
+ "lv_series": [
+  "Checks per minute",
+  "Fi minute checks"
+ ],
+ "lv_series_s": [
+  "last 30 minutes",
+  "pichhle 30 minute"
+ ],
+ "lv_now": [
+  "now",
+  "abhi"
+ ],
+ "lv_mix": [
+  "Verdicts this session",
+  "Is session ke faisle"
+ ],
+ "lv_mix_s": [
+  "live",
+  "live"
+ ],
+ "lv_other": [
+  "Other states",
+  "Baaqi states"
+ ],
+ "lv_real": [
+  "your scan",
+  "aap ka scan"
+ ],
+ "lv_paused": [
+  "Paused",
+  "Ruka hua"
+ ],
+ "live_note": [
+  "Demo: this feed is simulated until the nightly jobs and database are connected (Phases 2–8). Scores shown come from the real formula on demo sites; collected domains only appear with their real source. Scans you make yourself appear as real events.",
+  "Demo: yeh feed simulated hai jab tak raat ke jobs aur database nahi jurte (Phase 2–8). Score demo sites par asli formula se aate hain; jama kiye domains sirf apne asli zariye ke saath dikhte hain. Aap ke apne scans asli events ki tarah dikhte hain."
+ ],
+ "map_title": [
+  "Threat map",
+  "Threat map"
+ ],
+ "map_demo": [
+  "Demo locations",
+  "Demo locations"
+ ],
+ "map_sub": [
+  "Where the suspicious websites are hosted, and how far that is from the brands they copy (Lahore and Karachi).",
+  "Shaq wali websites kahan host hain, aur woh jin brands ki nakal karti hain (Lahore aur Karachi) un se kitni door hain."
+ ],
+ "mp_domains": [
+  "Domains on map",
+  "Naqshe par domains"
+ ],
+ "mp_domains_s": [
+  "collected so far",
+  "ab tak jama"
+ ],
+ "mp_abroad": [
+  "Hosted abroad",
+  "Bahar host"
+ ],
+ "mp_abroad_s": [
+  "outside Pakistan",
+  "Pakistan se bahar"
+ ],
+ "mp_avg": [
+  "Average distance (km)",
+  "Ausat faasla (km)"
+ ],
+ "mp_avg_s": [
+  "server → brand city",
+  "server → brand ka shehar"
+ ],
+ "mp_countries": [
+  "Hosting countries",
+  "Hosting ke mulk"
+ ],
+ "mp_countries_s": [
+  "different countries",
+  "mukhtalif mulk"
+ ],
+ "mp_brand_home": [
+  "brand home city",
+  "brand ka shehar"
+ ],
+ "mp_by_country": [
+  "Domains by hosting country",
+  "Mulk ke hisaab se domains"
+ ],
+ "mp_table": [
+  "Hosting details",
+  "Hosting ki tafseel"
+ ],
+ "mp_km": [
+  "Distance (km)",
+  "Faasla (km)"
+ ],
+ "map_note": [
+  "Demo: hosting places for collected domains are typical low-cost hosts chosen for the demo. Real IP geolocation is connected in Phase 4. Hosting abroad is normal for many genuine shops too, so location is context, not part of the score.",
+  "Demo: jama kiye domains ki hosting ki jagah demo ke liye aam saste hosts se chuni gayi hai. Asli IP geolocation Phase 4 mein jurega. Bahar hosting bohat si asli shops ki bhi hoti hai, is liye location sirf maloomat hai, score ka hissa nahi."
+ ],
+ "tab_geo": [
+  "Location",
+  "Location"
+ ],
+ "geo_server": [
+  "Server",
+  "Server"
+ ],
+ "geo_brand": [
+  "Real brand based in",
+  "Asli brand ka shehar"
+ ],
+ "geo_buyers": [
+  "Buyers",
+  "Khareedar"
+ ],
+ "geo_distance": [
+  "Distance",
+  "Faasla"
+ ],
+ "geo_note": [
+  "Location is context only and is not part of the score: many genuine shops are hosted abroad too (e.g. on Shopify).",
+  "Location sirf maloomat hai, score ka hissa nahi: bohat si asli shops bhi bahar host hoti hain (maslan Shopify par)."
+ ],
+ "nav_similarity": [
+  "Similarity engine",
+  "Similarity engine"
+ ],
+ "nav_network": [
+  "Network graph",
+  "Network graph"
+ ],
+ "steps_t": [
+  "Similarity Agent",
+  "Similarity Agent"
+ ],
+ "steps_d": [
+  "Compares the shop with the brand's official website: name, look (logo and screenshot hash), page structure and text. Our own impersonation score.",
+  "Shop ko brand ki asli website se milata hai: naam, shakal (logo aur screenshot hash), page ka dhancha aur text. Hamara apna impersonation score."
+ ],
+ "sim_title": [
+  "Website Similarity Engine",
+  "Website Similarity Engine"
+ ],
+ "sim_sub": [
+  "How closely does an unknown website copy a brand's official website? Four analyzers, one score from our own algorithm.",
+  "Koi anjaan website brand ki asli website ki kitni nakal hai? Chaar analyzers, hamare apne algorithm se ek score."
+ ],
+ "sim_own": [
+  "Our own algorithm",
+  "Hamara apna algorithm"
+ ],
+ "sim_pick": [
+  "Compare pair",
+  "Kaunsa joda dekhein"
+ ],
+ "sim_pipe": [
+  "Hybrid similarity detection pipeline",
+  "Hybrid similarity detection pipeline"
+ ],
+ "sim_pipe_s": [
+  "2 websites in → 4 analyzers → 1 score",
+  "2 websites → 4 analyzers → 1 score"
+ ],
+ "sim_original": [
+  "Original brand website",
+  "Asli brand website"
+ ],
+ "sim_unknown": [
+  "Unknown website",
+  "Anjaan website"
+ ],
+ "sim_reference": [
+  "Reference",
+  "Reference"
+ ],
+ "sim_candidate": [
+  "Suspected copy",
+  "Mumkin nakal"
+ ],
+ "an_url": [
+  "URL",
+  "URL"
+ ],
+ "an_url_s": [
+  "Name and spelling",
+  "Naam aur spelling"
+ ],
+ "an_visual": [
+  "Visual",
+  "Visual"
+ ],
+ "an_visual_s": [
+  "Logo, images · perceptual hash",
+  "Logo, tasveerein · perceptual hash"
+ ],
+ "an_content": [
+  "Content",
+  "Content"
+ ],
+ "an_content_s": [
+  "Text, products · TF-IDF",
+  "Text, products · TF-IDF"
+ ],
+ "an_structure": [
+  "Structure",
+  "Structure"
+ ],
+ "an_structure_s": [
+  "HTML / DOM layout",
+  "HTML / DOM ka dhancha"
+ ],
+ "an_url_n": [
+  "Real now: compares the two names letter by letter. Highlighted letters are the changes.",
+  "Abhi asli: dono naam harf ba harf milata hai. Rang wale harf tabdeeli hain."
+ ],
+ "an_content_n": [
+  "Cosine similarity of the visible text after TF-IDF weighting.",
+  "TF-IDF ke baad nazar aane wale text ki cosine similarity."
+ ],
+ "sim_algo": [
+  "Similarity algorithm",
+  "Similarity algorithm"
+ ],
+ "sim_algo_s": [
+  "Feature extraction → weighted similarity → threshold (ML classifier in Phase 6)",
+  "Feature extraction → weighted similarity → threshold (ML classifier Phase 6 mein)"
+ ],
+ "sim_result": [
+  "Impersonation result",
+  "Impersonation nateeja"
+ ],
+ "sim_result_s": [
+  "Shown next to the risk score. It does not change the 9-check formula.",
+  "Risk score ke saath dikhta hai. 9-check formula ko nahin badalta."
+ ],
+ "sim_v_high": [
+  "Likely impersonation",
+  "Ghaliban nakal (impersonation)"
+ ],
+ "sim_v_medium": [
+  "Partly similar",
+  "Kuch had tak milti julti"
+ ],
+ "sim_v_low": [
+  "Different website",
+  "Alag website"
+ ],
+ "sim_score_lbl": [
+  "Impersonation score: how strongly this website imitates the official one.",
+  "Impersonation score: yeh website asli website ki kitni nakal karti hai."
+ ],
+ "sim_bands": [
+  "Below {lo}: different website · {lo}–{hi}: partly similar · {hi} and above: likely impersonation.",
+  "{lo} se kam: alag website · {lo}–{hi}: kuch milti julti · {hi} ya zyada: ghaliban nakal."
+ ],
+ "sim_radar": [
+  "Similarity profile",
+  "Similarity profile"
+ ],
+ "sim_th_line": [
+  "Threshold 70%",
+  "Had 70%"
+ ],
+ "sim_side": [
+  "Side-by-side comparison",
+  "Aamne saamne muqabla"
+ ],
+ "sim_side_s": [
+  "Page layout outline",
+  "Page ka khaka"
+ ],
+ "sim_wire_note": [
+  "Outline drawings of the page layout (no real logos or photos are copied into this app). Real screenshots arrive with the Content Agent in Phase 4.",
+  "Page ke dhanche ke khake (asli logo ya tasveerein is app mein copy nahin ki gayin). Asli screenshots Phase 4 mein Content Agent ke saath aayenge."
+ ],
+ "sim_hamming": [
+  "Hamming distance: {d} of 64 bits differ",
+  "Hamming distance: 64 mein se {d} bits alag"
+ ],
+ "sim_shared_patterns": [
+  "Shared tag patterns {a} / all patterns {b}",
+  "Mushtarka tag patterns {a} / tamam patterns {b}"
+ ],
+ "sim_shared_terms": [
+  "Shared key terms",
+  "Mushtarka ahem alfaaz"
+ ],
+ "sim_note": [
+  "Demo: URL similarity and the impersonation formula are computed by real code now. Visual, structure and content values are prepared demo values until screenshots and HTML are collected (Phases 2–4). Needs supervisor approval as the main research contribution (D-39).",
+  "Demo: URL similarity aur impersonation formula abhi asli code se bante hain. Visual, structure aur content ki values demo hain jab tak screenshots aur HTML jama na hon (Phase 2–4). Main research contribution ke tor par supervisor ki manzoori darkaar hai (D-39)."
+ ],
+ "real": [
+  "Real",
+  "Asli"
+ ],
+ "ev_title": [
+  "Evasion test: does the detector still work when a copy changes one thing?",
+  "Evasion test: agar nakal ek cheez badal de to kya detector phir bhi pakarta hai?"
+ ],
+ "ev_plan": [
+  "Research plan · Phase 8",
+  "Research plan · Phase 8"
+ ],
+ "ev_trick": [
+  "Change made by the copy site",
+  "Nakli site ne kya badla"
+ ],
+ "ev_hybrid": [
+  "Hybrid result",
+  "Hybrid nateeja"
+ ],
+ "ev_caught": [
+  "Expected: caught",
+  "Tawaqqo: pakri jayegi"
+ ],
+ "ev_spell": [
+  "Spelling trick (junaidjamshd)",
+  "Spelling ka dhoka (junaidjamshd)"
+ ],
+ "ev_tld": [
+  "Different ending (.shop, .online)",
+  "Alag ending (.shop, .online)"
+ ],
+ "ev_logo": [
+  "Logo recoloured or cropped",
+  "Logo ka rang ya size badla"
+ ],
+ "ev_layout": [
+  "Layout reordered",
+  "Layout ki tarteeb badli"
+ ],
+ "ev_text": [
+  "Text rewritten",
+  "Text dobara likha"
+ ],
+ "ev_name": [
+  "Name with no brand word",
+  "Naam mein brand ka lafz nahin"
+ ],
+ "ev_shopify": [
+  "Moved to a Shopify theme",
+  "Shopify theme par muntaqil"
+ ],
+ "ev_fig": [
+  "One-signal model vs hybrid model",
+  "Ek signal wala model vs hybrid model"
+ ],
+ "ev_single": [
+  "One signal",
+  "Ek signal"
+ ],
+ "ev_multi": [
+  "Hybrid (4 signals)",
+  "Hybrid (4 signals)"
+ ],
+ "ev_slip": [
+  "slips past",
+  "bach nikli"
+ ],
+ "ev_held": [
+  "still caught",
+  "pakri gayi"
+ ],
+ "ev_note": [
+  "Planned experiment: change one feature at a time and measure how much each model drops. Expected: one analyzer can be fooled; all four together are much harder to fool.",
+  "Mansooba experiment: ek waqt mein ek cheez badlo aur dekho har model kitna girta hai. Tawaqqo: ek analyzer dhoka kha sakta hai, chaaron mil kar mushkil se."
+ ],
+ "rep_sim": [
+  "Similarity",
+  "Similarity"
+ ],
+ "rep_sim_none": [
+  "No official look-alike pair for this website yet. The Similarity Agent compares a site with the official site of the brand it claims.",
+  "Is website ka abhi koi asli joda nahin. Similarity Agent site ko us brand ki asli site se milata hai jiska woh daawa karti hai."
+ ],
+ "rep_sim_open": [
+  "Open in Similarity Engine",
+  "Similarity Engine mein kholein"
+ ],
+ "net_title": [
+  "Suspicious website network",
+  "Mashkook websites ka network"
+ ],
+ "net_sub": [
+  "Which collected websites share the same hosting, registrar and name servers? Groups that share all three are likely run by the same people.",
+  "Kaunsi jama ki gayi websites ek hi hosting, registrar aur name servers istemal karti hain? Jo teenon share karein, ghaliban ek hi log chala rahe hain."
+ ],
+ "net_domains": [
+  "Domains",
+  "Domains"
+ ],
+ "net_infra": [
+  "Shared infrastructure",
+  "Mushtarka infrastructure"
+ ],
+ "net_campaigns": [
+  "Campaigns found",
+  "Campaigns mile"
+ ],
+ "net_in": [
+  "Domains in a campaign",
+  "Campaign mein domains"
+ ],
+ "net_graph": [
+  "Infrastructure graph",
+  "Infrastructure graph"
+ ],
+ "net_hint": [
+  "Hover or tap a node to highlight its links.",
+  "Kisi node par hover ya tap karein, uske links roshan honge."
+ ],
+ "net_l_rep": [
+  "Reported copy",
+  "Reported nakal"
+ ],
+ "net_l_pen": [
+  "Pending",
+  "Pending"
+ ],
+ "net_l_brand": [
+  "Brand targeted",
+  "Nishana bana brand"
+ ],
+ "net_l_host": [
+  "Hosting",
+  "Hosting"
+ ],
+ "net_l_reg": [
+  "Registrar",
+  "Registrar"
+ ],
+ "net_campaign": [
+  "Campaign {n}",
+  "Campaign {n}"
+ ],
+ "net_members": [
+  "{n} domains · {b} brands targeted",
+  "{n} domains · {b} brands nishane par"
+ ],
+ "net_algo": [
+  "How campaigns are found",
+  "Campaigns kaise milti hain"
+ ],
+ "net_algo_d": [
+  "Real code: union-find groups domains whose hosting, registrar and name server are all the same. The layout is a force-directed graph (Fruchterman–Reingold) with a fixed seed.",
+  "Asli code: union-find un domains ko ikattha karta hai jinki hosting, registrar aur name server teenon ek hon. Layout force-directed graph (Fruchterman–Reingold) hai, fixed seed ke saath."
+ ],
+ "net_note": [
+  "Demo: the domains, brands and sources are real (Phase 1 list). Hosting, registrar and name server values are demo until real DNS and WHOIS look-ups run (Phase 4). Grouping by shared infrastructure is a hint, not proof.",
+  "Demo: domains, brands aur sources asli hain (Phase 1 list). Hosting, registrar aur name server values demo hain jab tak asli DNS aur WHOIS look-up na chalein (Phase 4). Mushtarka infrastructure se grouping ishara hai, saboot nahin."
+ ],
+ "net_table": [
+  "Domain infrastructure",
+  "Domain infrastructure"
+ ],
+ "col_host": [
+  "Hosting",
+  "Hosting"
+ ],
+ "col_reg": [
+  "Registrar",
+  "Registrar"
+ ],
+ "col_ns": [
+  "Name server",
+  "Name server"
+ ],
+ "col_camp": [
+  "Campaign",
+  "Campaign"
+ ],
+ "shot_demo_note": [
+  "Demo screenshots: invented look-alike storefronts drawn for the demo (no real logos or product photos). The Content Agent captures real screenshots in Phase 4. pHash and the difference heatmap are computed for real from these images.",
+  "Demo screenshots: demo ke liye banaye gaye milte julte storefront (asli logo ya product tasveerein nahin). Asli screenshots Phase 4 mein Content Agent lega. pHash aur difference heatmap in tasveeron se asal mein compute hote hain."
+ ],
+ "shot_marks": [
+  "Risk evidence marked on the page",
+  "Page par nishan zada risk saboot"
+ ],
+ "shot_clean": [
+  "No warning signs marked on this page.",
+  "Is page par koi khatre ka nishan nahin."
+ ],
+ "sim_logo_area": [
+  "Logo area",
+  "Logo wala hissa"
+ ],
+ "sim_heat": [
+  "Pixel difference heatmap: {p}% of pixels changed (red = different)",
+  "Pixel farq ka heatmap: {p}% pixels badle (laal = farq)"
+ ],
+ "sim_computed": [
+  "Computed",
+  "Compute kiya"
+ ],
+ "sim_side_shots": [
+  "Screenshots · risk evidence marked",
+  "Screenshots · risk saboot par nishan"
+ ]
+}

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}{{ t('net_title') }}{% endblock %}
+{% block content %}
+<div class="ph">
+  <div class="ph__kick up"><span class="badge badge--demo"><i class="ti ti-flask" aria-hidden="true"></i>{{ t('demo_badge') }}</span></div>
+  <h1 class="h1">{{ t('net_title') }}</h1>
+  <p class="lead">{{ t('net_sub') }}</p>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><span class="kpi__i"><i class="ti ti-world-www" aria-hidden="true"></i></span><span>{{ t('net_domains') }}</span><b>{{ g.counts.domains }}</b><small>{{ g.counts.brands }} {{ t('net_l_brand')|lower }}</small></div>
+  <div class="kpi kpi--off"><span class="kpi__i"><i class="ti ti-server-2" aria-hidden="true"></i></span><span>{{ t('net_infra') }}</span><b>{{ g.counts.hosts + g.counts.registrars }}</b><small>{{ g.counts.hosts }} {{ t('net_l_host')|lower }} · {{ g.counts.registrars }} {{ t('net_l_reg')|lower }}</small></div>
+  <div class="kpi kpi--high"><span class="kpi__i"><i class="ti ti-affiliate" aria-hidden="true"></i></span><span>{{ t('net_campaigns') }}</span><b>{{ g.counts.campaigns }}</b><small>{{ t('net_algo') }}</small></div>
+  <div class="kpi kpi--med"><span class="kpi__i"><i class="ti ti-link" aria-hidden="true"></i></span><span>{{ t('net_in') }}</span><b>{{ g.counts.in_campaigns }}</b><small>/ {{ g.counts.domains }}</small></div>
+</div>
+
+<div class="net-grid">
+  <section class="card">
+    <div class="card__h"><h2><i class="ti ti-affiliate" aria-hidden="true"></i>{{ t('net_graph') }}</h2><span class="count">{{ t('net_hint') }}</span></div>
+    <div class="netwrap">
+      <svg id="netSvg" class="net" viewBox="0 0 1000 640" role="img" aria-label="{{ t('net_graph') }}">
+        <g class="net__edges">
+          {% for e in g.edges %}<line x1="{{ e.x1 }}" y1="{{ e.y1 }}" x2="{{ e.x2 }}" y2="{{ e.y2 }}" class="e e--{{ e.kind }}" data-a="{{ e.a }}" data-b="{{ e.b }}"/>{% endfor %}
+        </g>
+        <g class="net__nodes">
+          {% for n in g.nodes %}
+          {% set r = 5 if n.kind.startswith('domain') else (7 + [n.deg, 14]|min * 0.9) %}
+          <g class="n n--{{ n.kind }}{% if n.campaign %} n--camp{{ n.campaign }}{% endif %}" data-id="{{ n.id }}" tabindex="0" transform="translate({{ n.x }},{{ n.y }})">
+            <title>{{ n.label }}</title>
+            {% if n.kind == 'host' %}<rect x="-{{ r }}" y="-{{ r }}" width="{{ 2*r }}" height="{{ 2*r }}" rx="3"/>
+            {% elif n.kind == 'registrar' %}<polygon points="0,-{{ r+2 }} {{ r+2 }},0 0,{{ r+2 }} -{{ r+2 }},0"/>
+            {% else %}<circle r="{{ r }}"/>{% endif %}
+            {% if not n.kind.startswith('domain') %}<text y="{{ -r - 6 }}" text-anchor="middle">{{ n.label|truncate(22, True, '…') }}</text>{% endif %}
+          </g>
+          {% endfor %}
+        </g>
+      </svg>
+      <div class="netinfo" id="netInfo" aria-live="polite"></div>
+    </div>
+    <p class="legend-inline" style="padding:0 16px 14px">
+      <i class="sw" style="background:var(--high)"></i>{{ t('net_l_rep') }}
+      <i class="sw" style="background:var(--med)"></i>{{ t('net_l_pen') }}
+      <i class="sw" style="background:var(--accent);border-radius:50%"></i>{{ t('net_l_brand') }}
+      <i class="sw" style="background:var(--off)"></i>{{ t('net_l_host') }}
+      <i class="sw" style="background:#A78BFA;transform:rotate(45deg)"></i>{{ t('net_l_reg') }}
+    </p>
+  </section>
+
+  <aside class="camps">
+    <section class="card card--pad">
+      <h2 class="h3"><i class="ti ti-binary-tree" aria-hidden="true"></i>{{ t('net_algo') }}</h2>
+      <p class="dim small" style="margin:6px 0 0">{{ t('net_algo_d') }}</p>
+    </section>
+    {% for c in g.campaigns %}
+    <button class="camp card" data-camp="{{ c.id }}" type="button">
+      <span class="camp__h"><b>{{ t('net_campaign', n=c.id) }}</b><span class="badge badge--{{ 'high' if c.members|length >= 5 else 'medium' }}">{{ c.members|length }}</span></span>
+      <span class="dim small">{{ t('net_members', n=c.members|length, b=c.brands|length) }}</span>
+      <span class="camp__infra mono"><i class="ti ti-server-2" aria-hidden="true"></i>{{ c.host }}<br><i class="ti ti-id-badge-2" aria-hidden="true"></i>{{ c.registrar }}<br><i class="ti ti-server-cog" aria-hidden="true"></i>{{ c.ns }}</span>
+      <span class="tags">{% for b in c.brands[:6] %}<span class="tag">{{ b }}</span>{% endfor %}{% if c.brands|length > 6 %}<span class="tag">+{{ c.brands|length - 6 }}</span>{% endif %}</span>
+    </button>
+    {% endfor %}
+  </aside>
+</div>
+
+<section class="card" style="margin-top:14px">
+  <div class="card__h"><h2><i class="ti ti-table" aria-hidden="true"></i>{{ t('net_table') }}</h2><span class="count">{{ g.rows|length }}</span></div>
+  <div class="table-scroll">
+    <table class="table">
+      <thead><tr><th>{{ t('th_domain') }}</th><th>{{ t('net_l_brand') }}</th><th>{{ t('col_host') }}</th><th>{{ t('col_reg') }}</th><th>{{ t('col_ns') }}</th><th>{{ t('col_camp') }}</th></tr></thead>
+      <tbody>
+      {% set member_of = {} %}{% for c in g.campaigns %}{% for d in c.members %}{% set _ = member_of.update({d: c.id}) %}{% endfor %}{% endfor %}
+      {% for r in (g.rows|selectattr('domain','in',member_of)|list) + (g.rows|rejectattr('domain','in',member_of)|sort(attribute='host')|list) %}
+        <tr><td class="mono">{{ r.domain }}</td><td>{{ r.target }}</td><td>{{ r.host }}</td><td>{{ r.registrar }}</td><td class="mono small">{{ r.ns }}</td><td>{% if member_of.get(r.domain) %}<span class="badge badge--high">#{{ member_of[r.domain] }}</span>{% else %}<span class="dim">—</span>{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+<p class="note note--demo" style="margin-top:14px"><i class="ti ti-flask" aria-hidden="true"></i>{{ t('net_note') }}</p>
+{% endblock %}

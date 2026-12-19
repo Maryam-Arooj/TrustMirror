@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% from "_macros.html" import world %}
+{% block title %}{{ t('live_title') }}{% endblock %}
+{% block content %}
+<div class="ph">
+  <div class="ph__kick up"><span class="live-dot" aria-hidden="true"></span>{{ t('live_badge') }} <span class="badge badge--demo"><i class="ti ti-flask" aria-hidden="true"></i>{{ t('live_sim') }}</span></div>
+  <div class="ph__row">
+    <div><h1 class="h1">{{ t('live_title') }}</h1><p class="lead">{{ t('live_sub') }}</p></div>
+    <div class="clock mono" aria-live="off"><i class="ti ti-clock" aria-hidden="true"></i><span id="clock">--:--:--</span> PKT</div>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><span class="kpi__i"><i class="ti ti-radar" aria-hidden="true"></i></span><span>{{ t('lv_checks') }}</span><b id="sChecks">0</b><small>{{ t('lv_checks_s') }}</small></div>
+  <div class="kpi kpi--high"><span class="kpi__i"><i class="ti ti-alert-octagon" aria-hidden="true"></i></span><span>{{ t('lv_high') }}</span><b id="sHigh">0</b><small>{{ t('lv_high_s') }}</small></div>
+  <div class="kpi kpi--med"><span class="kpi__i"><i class="ti ti-eye" aria-hidden="true"></i></span><span>{{ t('lv_watch') }}</span><b id="sWatch">0</b><small>{{ t('lv_watch_s') }}</small></div>
+  <div class="kpi kpi--off"><span class="kpi__i"><i class="ti ti-robot" aria-hidden="true"></i></span><span>{{ t('lv_agents') }}</span><b><span id="sAgents">5</span>/5</b><small>{{ t('lv_agents_s') }}</small></div>
+</div>
+
+<div class="agents">
+  {% for key, icon in [('Discovery Agent','ti-radar'),('Domain Agent','ti-world-search'),('Content Agent','ti-file-search'),('Similarity Agent','ti-photo-scan'),('Risk Judge','ti-scale')] %}
+  <div class="agent" data-agent="{{ key }}"><span class="agent__i"><i class="ti {{ icon }}" aria-hidden="true"></i></span><div><b>{{ key }}</b><span class="agent__s"><span class="live-dot live-dot--sm"></span><span class="agent__last">{{ t('lv_idle') }}</span></span></div></div>
+  {% endfor %}
+</div>
+
+<div class="live-grid">
+  <section class="card">
+    <div class="card__h"><h2><i class="ti ti-world" aria-hidden="true"></i>{{ t('lv_map') }}</h2><span class="legend-inline"><i class="sw" style="background:var(--high)"></i>{{ t('lv_l_threat') }} <i class="sw" style="background:var(--accent)"></i>{{ t('lv_l_buyer') }} <i class="sw" style="background:var(--off)"></i>{{ t('lv_l_server') }}</span></div>
+    <div class="mapwrap">
+      {% call world('liveMap') %}
+        {% for o in m.origins %}<g class="origin"><circle cx="{{ o.x }}" cy="{{ o.y }}" r="4"/><text x="{{ o.x + 7 }}" y="{{ o.y + 4 }}">{{ o.city }}</text></g>{% endfor %}
+        <g id="pings"></g>
+      {% endcall %}
+    </div>
+  </section>
+  <section class="card feedcard">
+    <div class="card__h"><h2><i class="ti ti-terminal-2" aria-hidden="true"></i>{{ t('lv_feed') }}</h2><button class="btn btn--ghost btn--sm" type="button" id="pauseBtn" data-pause="{{ t('lv_pause') }}" data-resume="{{ t('lv_resume') }}"><i class="ti ti-player-pause" aria-hidden="true"></i><span>{{ t('lv_pause') }}</span></button></div>
+    <ol class="feed" id="feed" aria-live="polite" aria-relevant="additions"></ol>
+  </section>
+</div>
+
+<div class="charts charts--2">
+  <section class="card">
+    <div class="card__h"><h2><i class="ti ti-chart-area-line" aria-hidden="true"></i>{{ t('lv_series') }}</h2><span class="count">{{ t('lv_series_s') }}</span></div>
+    <div class="area"><svg id="area" viewBox="0 0 600 180" preserveAspectRatio="none" aria-label="{{ t('lv_series') }}" role="img">
+      <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2DD4BF" stop-opacity=".45"/><stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/></linearGradient></defs>
+      <g class="gridlines">{% for y in [30,75,120,165] %}<line x1="0" x2="600" y1="{{ y }}" y2="{{ y }}"/>{% endfor %}</g>
+      <path id="areaFill" fill="url(#ag)"/><path id="areaLine" fill="none" stroke="#2DD4BF" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+    </svg><div class="area__x mono"><span>-30 min</span><span>-15 min</span><span>{{ t('lv_now') }}</span></div></div>
+  </section>
+  <section class="card">
+    <div class="card__h"><h2><i class="ti ti-chart-bar" aria-hidden="true"></i>{{ t('lv_mix') }}</h2><span class="count">{{ t('lv_mix_s') }}</span></div>
+    <ul class="bars" id="mix">
+      {% for k, lbl in [('high', t('lvl_High')), ('medium', t('lvl_Medium')), ('low', t('lvl_Low')), ('official', t('badge_official')), ('neutral', t('lv_other'))] %}
+      <li data-k="{{ k }}"><span>{{ lbl }}</span><span class="track"><span class="fill fill--{{ k }}" style="width:0%"></span></span><b>0</b></li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+<p class="note note--demo" style="margin-top:14px"><i class="ti ti-flask" aria-hidden="true"></i>{{ t('live_note') }}</p>
+<script type="application/json" id="liveText">{{ {'real': t('lv_real'), 'paused': t('lv_paused')}|tojson }}</script>
+{% endblock %}

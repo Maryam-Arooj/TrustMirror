@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% block title %}{{ t('sim_title') }}{% endblock %}
+{% block content %}
+{% macro wire(domain, colors, kind) -%}
+<div class="wf wf--{{ kind }}">
+  <div class="wf__bar"><span></span><span></span><span></span><b class="mono">{{ domain }}</b></div>
+  <div class="wf__page" style="--c1: {{ colors[0] }}; --c2: {{ colors[1] }}">
+    <div class="wf__head"><i></i><em>{{ (s.brand if kind != 'control' else domain.split('.')[0])|upper }}</em><i></i><i></i><i></i></div>
+    <div class="wf__hero">{% if kind == 'candidate' %}<strong>SALE 50% OFF</strong>{% else %}<strong>NEW COLLECTION</strong>{% endif %}</div>
+    <div class="wf__grid">{% for i in range(6) %}<div><span></span><i></i><i class="s"></i></div>{% endfor %}</div>
+  </div>
+</div>
+{%- endmacro %}
+{% macro meter(key, icon, label, value, note) -%}
+<div class="an">
+  <div class="an__h"><span class="an__i"><i class="ti {{ icon }}" aria-hidden="true"></i></span><b>{{ label }}</b><span class="an__v mono">{{ (value * 100)|round|int }}%</span></div>
+  <div class="simbar {{ 'simbar--low' if value < 0.7 }}"><span style="width: {{ (value * 100)|round(1) }}%"></span></div>
+  <p class="dim small">{{ note }}</p>
+</div>
+{%- endmacro %}
+
+<div class="ph">
+  <div class="ph__kick up"><span class="badge badge--official"><i class="ti ti-cpu" aria-hidden="true"></i>{{ t('sim_own') }}</span> <span class="badge badge--demo"><i class="ti ti-flask" aria-hidden="true"></i>{{ t('demo_badge') }}</span></div>
+  <div class="ph__row">
+    <div><h1 class="h1">{{ t('sim_title') }}</h1><p class="lead">{{ t('sim_sub') }}</p></div>
+    <form class="pairsel" method="get" action="/similarity">
+      <label class="dim small" for="c">{{ t('sim_pick') }}</label>
+      <select id="c" name="c" class="input" onchange="this.form.submit()">
+        {% for c, o in pairs %}<option value="{{ c }}" {% if s and s.candidate == c %}selected{% endif %}>{{ c }} ↔ {{ o }}</option>{% endfor %}
+      </select>
+      <noscript><button class="btn btn--ghost btn--sm">{{ t('open') }}</button></noscript>
+    </form>
+  </div>
+</div>
+
+{% if s %}
+{# ---------- pipeline (the engine) ---------- #}
+<section class="card pipe" aria-label="{{ t('sim_pipe') }}">
+  <div class="card__h"><h2><i class="ti ti-topology-ring-3" aria-hidden="true"></i>{{ t('sim_pipe') }}</h2><span class="count">{{ t('sim_pipe_s') }}</span></div>
+  <div class="pipe__b">
+    <div class="pipe__in">
+      <div class="pnode pnode--ref"><span class="up dim">{{ t('sim_original') }}</span><b class="mono">{{ s.official }}</b><span class="badge badge--low">{{ t('sim_reference') }}</span></div>
+      <div class="pnode pnode--cand"><span class="up dim">{{ t('sim_unknown') }}</span><b class="mono">{{ s.candidate }}</b><span class="badge badge--high">{{ t('sim_candidate') }}</span></div>
+    </div>
+    <div class="pipe__arrow" aria-hidden="true"><i class="ti ti-arrow-down"></i></div>
+    <div class="pipe__an">
+      {% for key, icon, lbl, sub in [('url','ti-link',t('an_url'),t('an_url_s')),('visual','ti-photo-scan',t('an_visual'),t('an_visual_s')),('content','ti-file-text',t('an_content'),t('an_content_s')),('structure','ti-code',t('an_structure'),t('an_structure_s'))] %}
+      <div class="pnode pnode--an"><i class="ti {{ icon }}" aria-hidden="true"></i><div><b>{{ lbl }}</b><span class="dim small">{{ sub }}</span></div><span class="pnode__v mono">{{ (s.scores[key] * 100)|round|int }}%</span>{% if key == 'url' %}<span class="real">{{ t('real') }}</span>{% endif %}</div>
+      {% endfor %}
+    </div>
+    <div class="pipe__arrow" aria-hidden="true"><i class="ti ti-arrow-down"></i></div>
+    <div class="pnode pnode--algo"><i class="ti ti-cpu" aria-hidden="true"></i><div><b>{{ t('sim_algo') }}</b><span class="dim small">{{ t('sim_algo_s') }}</span></div><span class="real">{{ t('real') }}</span></div>
+    <div class="pipe__arrow" aria-hidden="true"><i class="ti ti-arrow-down"></i></div>
+    <div class="pnode pnode--out pnode--{{ s.verdict }}"><i class="ti {{ 'ti-alert-octagon' if s.verdict == 'high' else 'ti-alert-triangle' if s.verdict == 'medium' else 'ti-shield-check' }}" aria-hidden="true"></i><div><b>{{ t('sim_result') }}: {{ s.score }}/100 · {{ t('sim_v_' ~ s.verdict) }}</b><span class="small">{{ t('sim_result_s') }}</span></div></div>
+  </div>
+</section>
+
+{# ---------- verdict + radar ---------- #}
+<div class="sim-top">
+  <section class="card scorebox">
+    {% set c = 314.16 %}
+    <div class="gauge gauge--lg gauge--{{ 'high' if s.verdict == 'high' else 'medium' if s.verdict == 'medium' else 'low' }}" role="img" aria-label="Impersonation score {{ s.score }}">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="gauge__track"/><circle cx="60" cy="60" r="50" class="gauge__bar" stroke-dasharray="{{ c }}" stroke-dashoffset="{{ c - c * s.score / 100 }}" style="--full: {{ c }}"/></svg>
+      <div class="gauge__num"><span data-count="{{ s.score }}">{{ s.score }}</span><small>/ 100</small></div>
+    </div>
+    <span class="badge badge--{{ 'high' if s.verdict == 'high' else 'medium' if s.verdict == 'medium' else 'low' }}" style="margin-top:14px">{{ t('sim_v_' ~ s.verdict) }}</span>
+    <p class="scorebox__sum">{{ t('sim_score_lbl') }}</p>
+    <p class="formula" style="text-align:left">I = 100 × ({{ s.weights.url }}·U + {{ s.weights.visual }}·V + {{ s.weights.structure }}·S + {{ s.weights.content }}·C)<br>= 100 × ({{ s.weights.url }}·{{ s.scores.url }} + {{ s.weights.visual }}·{{ s.scores.visual }} + {{ s.weights.structure }}·{{ s.scores.structure }} + {{ s.weights.content }}·{{ s.scores.content }}) = <b>{{ s.score }}</b></p>
+    <p class="dim small" style="margin:0;text-align:left">{{ t('sim_bands', lo=TH[0], hi=TH[1]) }}</p>
+  </section>
+  <section class="card">
+    <div class="card__h"><h2><i class="ti ti-chart-radar" aria-hidden="true"></i>{{ t('sim_radar') }}</h2></div>
+    {% set axes = [('url', t('an_url')), ('visual', t('an_visual')), ('structure', t('an_structure')), ('content', t('an_content'))] %}
+    {% set cx, cy, R = 160, 150, 105 %}
+    <svg class="radar" viewBox="0 0 320 300" role="img" aria-label="{{ t('sim_radar') }}">
+      {% for ring in [0.25, 0.5, 0.75, 1.0] %}<polygon class="radar__ring" points="{{ cx }},{{ cy - R*ring }} {{ cx + R*ring }},{{ cy }} {{ cx }},{{ cy + R*ring }} {{ cx - R*ring }},{{ cy }}"/>{% endfor %}
+      <polygon class="radar__th" points="{{ cx }},{{ cy - R*0.7 }} {{ cx + R*0.7 }},{{ cy }} {{ cx }},{{ cy + R*0.7 }} {{ cx - R*0.7 }},{{ cy }}"/>
+      <line class="radar__ax" x1="{{ cx }}" y1="{{ cy - R }}" x2="{{ cx }}" y2="{{ cy + R }}"/><line class="radar__ax" x1="{{ cx - R }}" y1="{{ cy }}" x2="{{ cx + R }}" y2="{{ cy }}"/>
+      <polygon class="radar__val radar__val--{{ s.verdict }}" points="{{ cx }},{{ cy - R*s.scores.url }} {{ cx + R*s.scores.visual }},{{ cy }} {{ cx }},{{ cy + R*s.scores.structure }} {{ cx - R*s.scores.content }},{{ cy }}"/>
+      {% for px, py in [(cx, cy - R*s.scores.url), (cx + R*s.scores.visual, cy), (cx, cy + R*s.scores.structure), (cx - R*s.scores.content, cy)] %}<circle class="radar__pt" cx="{{ px }}" cy="{{ py }}" r="4"/>{% endfor %}
+      <text x="{{ cx }}" y="{{ cy - R - 10 }}" text-anchor="middle">{{ axes[0][1] }} {{ (s.scores.url*100)|round|int }}%</text>
+      <text x="{{ cx + R + 6 }}" y="{{ cy + 4 }}" text-anchor="start">{{ (s.scores.visual*100)|round|int }}%</text><text x="{{ cx + R + 6 }}" y="{{ cy - 10 }}" text-anchor="start">{{ axes[1][1] }}</text>
+      <text x="{{ cx }}" y="{{ cy + R + 20 }}" text-anchor="middle">{{ axes[2][1] }} {{ (s.scores.structure*100)|round|int }}%</text>
+      <text x="{{ cx - R - 6 }}" y="{{ cy - 10 }}" text-anchor="end">{{ axes[3][1] }}</text><text x="{{ cx - R - 6 }}" y="{{ cy + 4 }}" text-anchor="end">{{ (s.scores.content*100)|round|int }}%</text>
+    </svg>
+    <p class="legend-inline" style="padding:0 16px 14px"><i class="sw" style="background:var(--high)"></i>{{ s.candidate }} <i class="sw" style="background:transparent;border:1px dashed var(--saffron)"></i>{{ t('sim_th_line') }}</p>
+  </section>
+</div>
+
+{# ---------- side by side ---------- #}
+<section class="card" style="margin-bottom:14px">
+  <div class="card__h"><h2><i class="ti ti-layout-columns" aria-hidden="true"></i>{{ t('sim_side') }}</h2><span class="count">{{ t('sim_side_shots') if s.shot_c else t('sim_side_s') }}</span></div>
+  <div class="side2">
+    {% for shot, dom, kind in [(s.shot_o, s.official, 'ref'), (s.shot_c, s.candidate, 'cand')] %}
+    <div>
+      {% if kind == 'ref' %}<span class="badge badge--low" style="margin-bottom:8px"><i class="ti ti-rosette-discount-check" aria-hidden="true"></i>{{ t('sim_reference') }} · {{ t('sim_original') }}</span>
+      {% else %}<span class="badge badge--{{ 'high' if s.verdict == 'high' else 'neutral' }}" style="margin-bottom:8px"><i class="ti ti-alert-triangle" aria-hidden="true"></i>{{ t('sim_candidate') }} · {{ t('sim_unknown') }}</span>{% endif %}
+      {% if shot %}
+      <figure class="browser">
+        <div class="wf__bar"><span></span><span></span><span></span><b class="mono"><i class="ti {{ 'ti-lock' }}" aria-hidden="true"></i> https://{{ dom }}</b></div>
+        <a class="shotbox" href="{{ shot.img }}" target="_blank" rel="noopener">
+          <img src="{{ shot.img }}" alt="Demo screenshot of {{ dom }}" loading="lazy" width="1280" height="900">
+          {% if kind == 'cand' %}{% for m in shot.marks %}<span class="mark" style="left:{{ m.x }}%;top:{{ m.y }}%;width:{{ m.w }}%;height:{{ m.h }}%"><em>{{ loop.index }}</em></span>{% endfor %}{% endif %}
+        </a>
+      </figure>
+      {% else %}{{ wire(dom, s.colors.official if kind == 'ref' else s.colors.candidate, 'official' if kind == 'ref' else 'candidate') }}{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% if s.shot_c and s.shot_c.marks %}
+  <ol class="marklist">{% for m in s.shot_c.marks %}<li><em>{{ loop.index }}</em>{{ m.label }}</li>{% endfor %}</ol>
+  {% endif %}
+  {% if s.img %}
+  <div class="visrow">
+    <div><span class="dim small">{{ t('sim_logo_area') }} · {{ t('sim_original') }}</span><img src="{{ s.img.logo_a }}" alt="" loading="lazy"><span class="dim small" style="margin-top:8px;display:block">{{ t('sim_logo_area') }} · {{ t('sim_candidate') }}</span><img src="{{ s.img.logo_b }}" alt="" loading="lazy"></div>
+    <div><span class="dim small">{{ t('sim_heat', p=s.img.changed_pct) }}</span><img src="{{ s.img.heatmap }}" alt="Pixel difference heatmap" loading="lazy"></div>
+  </div>
+  {% endif %}
+  <p class="dim small" style="padding:0 16px 14px;margin:0">{{ t('shot_demo_note') if s.shot_c else t('sim_wire_note') }}</p>
+</section>
+
+{# ---------- the four analyzers in detail ---------- #}
+<div class="an-grid">
+  <section class="card">
+    <div class="card__h"><h2><i class="ti ti-link" aria-hidden="true"></i>{{ t('an_url') }}</h2><span class="real">{{ t('real') }}</span></div>
+    <div class="card__b">
+      <div class="diff"><span class="dim small">{{ t('sim_candidate') }}</span><p class="mono">{% for txt, k in s.diff_c %}<span class="d-{{ k }}">{{ txt }}</span>{% endfor %}</p>
+        <span class="dim small">{{ t('sim_original') }}</span><p class="mono">{% for txt, k in s.diff_o %}<span class="d-{{ k }}">{{ txt }}</span>{% endfor %}</p></div>
+      {{ meter('url', 'ti-link', t('an_url'), s.scores.url, t('an_url_n')) }}
+    </div>
+  </section>
+  <section class="card">
+    <div class="card__h"><h2><i class="ti ti-photo-scan" aria-hidden="true"></i>{{ t('an_visual') }}</h2>{% if s.img %}<span class="real">{{ t('sim_computed') }}</span>{% else %}<span class="count">pHash · 64 bit</span>{% endif %}</div>
+    <div class="card__b">
+      <div class="hashes">
+        <div><span class="dim small">{{ t('sim_original') }}</span><div class="hash">{% for bit in s.hash_a %}<i class="{{ 'on' if bit }}"></i>{% endfor %}</div></div>
+        <div><span class="dim small">{{ t('sim_candidate') }}</span><div class="hash">{% for bit in s.hash_b %}<i class="{{ 'on' if bit }} {{ 'x' if bit != s.hash_a[loop.index0] }}"></i>{% endfor %}</div></div>
+      </div>
+      <p class="small" style="margin:10px 0 8px">{{ t('sim_hamming', d=s.hamming) }} → 1 − {{ s.hamming }}/64 = <b class="mono">{{ s.scores.visual }}</b></p>
+      {{ meter('visual', 'ti-photo-scan', t('an_visual'), s.scores.visual, s.logo) }}
+    </div>
+  </section>
+  <section class="card">
+    <div class="card__h"><h2><i class="ti ti-code" aria-hidden="true"></i>{{ t('an_structure') }}</h2><span class="count">Jaccard</span></div>
+    <div class="card__b">
+      <ul class="tagpaths mono">{% for tp in ['html>body>header>nav>ul>li', 'div.hero>img+h2+a.btn', 'div.grid>div.card>img+h3+span.price', 'footer>div.cols>ul>li>a'] %}<li><i class="ti ti-check" aria-hidden="true"></i>{{ tp }}</li>{% endfor %}</ul>
+      <p class="small" style="margin:10px 0 8px">{{ t('sim_shared_patterns', a=s.html.shared, b=s.html.total) }} = <b class="mono">{{ s.jaccard }}</b></p>
+      {{ meter('structure', 'ti-code', t('an_structure'), s.scores.structure, s.layout) }}
+    </div>
+  </section>
+  <section class="card">
+    <div class="card__h"><h2><i class="ti ti-file-text" aria-hidden="true"></i>{{ t('an_content') }}</h2><span class="count">TF-IDF · cosine</span></div>
+    <div class="card__b">
+      <p class="dim small" style="margin:0 0 8px">{{ t('sim_shared_terms') }}</p>
+      <div class="tags" style="justify-content:flex-start;margin-bottom:12px">{% for term in s.terms %}<span class="tag">{{ term }}</span>{% endfor %}</div>
+      {{ meter('content', 'ti-file-text', t('an_content'), s.scores.content, t('an_content_n')) }}
+    </div>
+  </section>
+</div>
+
+{# ---------- evasion / robustness ---------- #}
+<section class="card" style="margin-top:14px">
+  <div class="card__h"><h2><i class="ti ti-shield-half" aria-hidden="true"></i>{{ t('ev_title') }}</h2><span class="badge badge--neutral">{{ t('ev_plan') }}</span></div>
+  <div class="ev">
+    <div class="table-scroll">
+      <table class="table evt">
+        <thead><tr><th>{{ t('ev_trick') }}</th><th>{{ t('an_url') }}</th><th>{{ t('an_visual') }}</th><th>{{ t('an_structure') }}</th><th>{{ t('an_content') }}</th><th>{{ t('ev_hybrid') }}</th></tr></thead>
+        <tbody>
+        {% for key, marks in [('ev_spell',[1,1,1,1]),('ev_tld',[1,1,1,1]),('ev_logo',[1,0,1,1]),('ev_layout',[1,1,0,1]),('ev_text',[1,1,1,0]),('ev_name',[0,1,1,1]),('ev_shopify',[1,1,0,1])] %}
+          <tr><td>{{ t(key) }}</td>{% for m in marks %}<td>{% if m %}<i class="ti ti-check ok" aria-label="still detects"></i>{% else %}<i class="ti ti-x no" aria-label="misses"></i>{% endif %}</td>{% endfor %}<td><span class="badge badge--low"><i class="ti ti-shield-check" aria-hidden="true"></i>{{ t('ev_caught') }}</span></td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="evfig">
+      <svg viewBox="0 0 320 170" role="img" aria-label="{{ t('ev_fig') }}">
+        <rect x="6" y="18" width="146" height="140" rx="8" class="evbox"/><rect x="168" y="18" width="146" height="140" rx="8" class="evbox"/>
+        <text x="79" y="12" text-anchor="middle">{{ t('ev_single') }}</text><text x="241" y="12" text-anchor="middle">{{ t('ev_multi') }}</text>
+        <line x1="30" y1="150" x2="125" y2="30" class="evline"/><path d="M200 150 Q 205 70 300 40" class="evline"/>
+        {% for x, y in [(40,50),(55,40),(70,62)] %}<circle cx="{{ x }}" cy="{{ y }}" r="5" class="evr"/>{% endfor %}<circle cx="92" cy="70" r="5" class="evr evr--moved"/>
+        {% for x, y in [(95,130),(115,118),(122,140)] %}<circle cx="{{ x }}" cy="{{ y }}" r="5" class="evg"/>{% endfor %}
+        {% for x, y in [(200,50),(215,40),(230,62)] %}<circle cx="{{ x }}" cy="{{ y }}" r="5" class="evr"/>{% endfor %}<circle cx="252" cy="70" r="5" class="evr evr--moved"/>
+        {% for x, y in [(255,130),(275,118),(282,140)] %}<circle cx="{{ x }}" cy="{{ y }}" r="5" class="evg"/>{% endfor %}
+        <text x="96" y="88" class="evt2">{{ t('ev_slip') }}</text><text x="258" y="88" class="evt2">{{ t('ev_held') }}</text>
+      </svg>
+      <p class="dim small" style="margin:6px 0 0">{{ t('ev_note') }}</p>
+    </div>
+  </div>
+</section>
+
+<p class="note note--demo" style="margin-top:14px"><i class="ti ti-flask" aria-hidden="true"></i>{{ t('sim_note') }}</p>
+{% endif %}
+{% endblock %}

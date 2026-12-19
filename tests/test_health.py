@@ -33,8 +33,8 @@ def test_invalid_urls_never_crash():
 
 
 def test_orchestrator_runs_end_to_end_on_stubs():
-    r = check_url("pksapphire.online")
-    assert r["state"] == "not_enough_data"   # stubs return unknown in December
+    r = check_url("some-unknown-shop.pk")
+    assert r["state"] == "not_enough_data"   # stubs return unknown until P04
     assert len(r["breakdown"]) == 9
 
 

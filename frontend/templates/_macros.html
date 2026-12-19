@@ -1,0 +1,66 @@
+{% macro tone(r) -%}
+{%- if r.state == 'scored' -%}{{ r.level|lower }}{%- elif r.state == 'official' -%}official{%- else -%}neutral{%- endif -%}
+{%- endmacro %}
+
+{% macro level_badge(level, t) -%}
+<span class="badge badge--{{ level|lower }}"><i class="ti {{ 'ti-alert-triangle' if level == 'High' else 'ti-alert-circle' if level == 'Medium' else 'ti-circle-check' }}" aria-hidden="true"></i>{{ t('lvl_' ~ level) }}</span>
+{%- endmacro %}
+
+{% macro state_badge(r, t) -%}
+{%- if r.state == 'scored' -%}{{ level_badge(r.level, t) }}
+{%- elif r.state == 'official' -%}<span class="badge badge--official"><i class="ti ti-rosette-discount-check" aria-hidden="true"></i>{{ t('badge_official') }}</span>
+{%- else -%}<span class="badge badge--neutral"><i class="ti ti-help-circle" aria-hidden="true"></i>{{ t('badge_' ~ r.state) }}</span>{%- endif -%}
+{%- endmacro %}
+
+{% macro gauge(score, tone_name, size='lg', icon=None) -%}
+{% set c = 314.16 %}
+<div class="gauge gauge--{{ size }} gauge--{{ tone_name }}" role="img" aria-label="{{ 'Risk score ' ~ score ~ ' out of 100' if score is not none else 'No score' }}">
+  <svg viewBox="0 0 120 120" aria-hidden="true">
+    <circle cx="60" cy="60" r="50" class="gauge__track"/>
+    {% if score is not none %}<circle cx="60" cy="60" r="50" class="gauge__bar" stroke-dasharray="{{ c }}" stroke-dashoffset="{{ c - c * score / 100 }}" style="--full: {{ c }}"/>
+    {% elif tone_name == 'official' %}<circle cx="60" cy="60" r="50" class="gauge__bar" stroke-dasharray="{{ c }}" stroke-dashoffset="0"/>{% endif %}
+  </svg>
+  <div class="gauge__num">{% if score is not none %}<span data-count="{{ score }}">{{ score }}</span><small>/ 100</small>{% elif icon %}<i class="ti {{ icon }}" aria-hidden="true"></i>{% else %}<span>—</span>{% endif %}</div>
+</div>
+{%- endmacro %}
+
+{% macro score_chip(r) -%}
+<span class="score-chip score-chip--{{ tone(r) }}">{% if r.score is not none %}{{ r.score }}{% elif r.state == 'official' %}<i class="ti ti-check" aria-hidden="true"></i>{% else %}—{% endif %}</span>
+{%- endmacro %}
+
+{% macro signal_pill(sig, t) -%}
+{% if sig == 'unknown' %}<span class="pill pill--muted">{{ t('unknown') }}</span>
+{% elif sig == 'na' %}<span class="pill pill--muted">{{ t('na') }}</span>
+{% elif sig == 1 %}<span class="pill pill--high">1</span>
+{% elif sig == 0.5 %}<span class="pill pill--medium">0.5</span>
+{% else %}<span class="pill pill--low">0</span>{% endif %}
+{%- endmacro %}
+
+{% macro fmt(n) -%}{{ ('%g' % n) if n is not none else '' }}{%- endmacro %}
+
+{% macro donut(items, colors, total_label) -%}
+{% set total = items|sum(attribute=1) %}{% set c = 314.16 %}{% set ns = namespace(off=0) %}
+<div class="donut__c">
+<svg viewBox="0 0 120 120" aria-hidden="true">
+  <circle cx="60" cy="60" r="50" fill="none" stroke="var(--card3)" stroke-width="16"/>
+  {% for key, n in items %}{% if n %}{% set len = c * n / total %}
+  <circle cx="60" cy="60" r="50" fill="none" stroke="{{ colors[key] }}" stroke-width="16" stroke-dasharray="{{ len - 2 if len > 4 else len }} {{ c }}" stroke-dashoffset="{{ -ns.off }}"/>
+  {% set ns.off = ns.off + len %}{% endif %}{% endfor %}
+</svg>
+<div class="donut__n"><b>{{ total }}</b><span>{{ total_label }}</span></div>
+</div>
+{%- endmacro %}
+
+{% macro bars(items, cls='') -%}
+{% set mx = (items|map(attribute=1)|max) or 1 %}
+<ul class="bars {{ cls }}">
+{% for label, n in items %}<li><span title="{{ label }}">{{ label }}</span><span class="track"><span class="fill" style="width: {{ (100 * n / mx)|round(1) }}%"></span></span><b>{{ n }}</b></li>{% endfor %}
+</ul>
+{%- endmacro %}
+
+{% macro world(id='', extra='') -%}
+<svg class="map {{ extra }}" {% if id %}id="{{ id }}"{% endif %} viewBox="0 30 1000 390" role="img" aria-label="World map">
+  <image href="/static/img/world.svg" x="0" y="0" width="1000" height="500"/>
+  {{ caller() if caller is defined else '' }}
+</svg>
+{%- endmacro %}

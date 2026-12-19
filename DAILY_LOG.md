@@ -14,6 +14,17 @@ A short record of what was done each day. Newest entry at the top.
 
 ---
 
+## Sun 13 Dec 2026 (afternoon) · P07 · Professional dark redesign (D-37)
+- **Done:** Rebuilt the website as a dark "security analyst" app (references: PhiShark, Cypho, SOCRadar): sidebar app shell, Scan page, Security Report (scan ID, gauge, threat bar, risk indicators, passed checks, confidence, 7 tabs, Export PDF), Scan history, Brand dashboard (KPIs, donut + bar charts from the 37 real seed links), Impersonating domains (filters + detail panel).
+- **New real code:** `backend/lexical.py` brand similarity rate + name factors (e.g. junaidjamshd.com 96% to J. Junaid Jamshed, typo); `backend/history.py` scan IDs. 82 tests pass. Checked at 375 px and 1366 px: no side scroll, no console errors.
+- **Next:** Maryam reviews on laptop + phone; commit; practise the demo.
+
+## Sun 13 Dec 2026 · P07 (frontend first, D-35) · Demo website
+- **Done:** Full website built in design option 2 ("Bold verdict", Ink and Paper colours): home, result page (all 6 states), about, review form, demo login, brand dashboard (real 37 seed links), PWA manifest + service worker + Android share target. EN / Roman Urdu toggle. Fonts and icons self-hosted (works offline). Checked at 375 px and 1280 px: no horizontal scroll, no console errors. 66 tests pass.
+- **Decisions:** D-36 demo moved to Tue 15 Dec. Lovable design rejected (wrong labels: "Not enough data" on a scored result, "Verified official" badge on a copy site).
+- **Demo data:** `data/demo/agent_outputs.json` gives agent outputs for 6 example sites; scores come from the real formula (87, 100, 13).
+- **Next:** Maryam checks the site on laptop and phone, lists changes; commit; practise the demo flow for Tuesday.
+
 ## Thu 3 Dec 2026 · P01 · Skeleton + scoring rules
 - **Done:** Full `backend/` skeleton (API, orchestrator, 4 agent stubs, fetch, DB schema, integration stubs). Real `scoring/rules.py` (v1.1, N/A + Unknown, half-up rounding). `/health` and `/api/check` run. 31 pytest tests pass. `brands.csv` with 10 clothing brands; all official domains verified online.
 - **Decisions:** D-28 brand list (clothing only), D-29 official domains incl. mariab.ae, nishatlinenuk.com, ideas.com.pk, D-30 one disclaimer everywhere, D-31 `backend/` folder + rounding.
@@ -98,3 +109,11 @@ A short record of what was done each day. Newest entry at the top.
   - Email: Gmail SMTP + App Password (free, no domain needed).
 - **Small additions (do not change the scope):** a `reference_price_pkr` column for the price check; a "Not enough data" result if fewer than 4 checks are known; a frozen 50-site test set kept apart from the ~100 training sites.
 - **Next:** Task 1.1, project setup (folders, venv, requirements, Git, GitHub).
+
+## 13 Dec 2026 (evening) — D-39 Similarity Engine + Network graph
+- New: `/similarity` (hybrid pipeline: URL + Visual pHash + Structure Jaccard + Content TF-IDF → own impersonation score), report **Similarity** tab, 5th agent (Similarity Agent) on home and live monitor.
+- New: `/network` (login): infrastructure graph of 37 domains, campaigns via union-find (shared hosting + registrar + name server), force-directed layout.
+- Evasion test table (research plan, Phase 8) on the similarity page.
+- Real code: backend/similarity.py, backend/network.py. Demo values labelled: data/demo/similarity.json, hosting/registrar.
+- Tests: 103 passed. Ask supervisor on 15 Dec to approve D-39 as the main contribution (RQ6).
+- Later: demo screenshots added (invented look-alike storefronts, no real logos/photos) via scripts/make_demo_shots.py. Similarity page now shows real-looking screenshots side by side with risk evidence boxes, logo-area crops and a pixel difference heatmap; pHash/Hamming now computed for real from these images. Report Screenshot tab and scan thumbnails added. Tests: 106 passed.

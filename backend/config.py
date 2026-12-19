@@ -18,6 +18,10 @@ DATABASE_URL = os.getenv("DATABASE_URL", "")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "")
 APP_ENV = os.getenv("APP_ENV", "local")
+# Demo mode (D-35): agents are not connected yet, results use data/demo and show a "Demo data" badge
+DEMO_MODE = os.getenv("DEMO_MODE", "1") == "1"
+FRONTEND_DIR = ROOT_DIR / "frontend"
+SEED_LINKS_CSV = DATA_DIR / "seed_links.csv"
 
 # Scoring v1.1 (MASTER_ROADMAP section 3). Keys are the 9 check names.
 WEIGHTS = {
